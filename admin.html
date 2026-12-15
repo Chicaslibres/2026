@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{--ink:#1d1029;--plum:#2a0f3d;--pink:#ff2e88;--violet:#a34dff;--muted:#6a5c77;--line:#ecdff2;--bg:#f8f4fa;--ok:#0f9d6b;--warn:#d6336c;--grad:linear-gradient(120deg,var(--pink),var(--violet))}
 *{box-sizing:border-box}
@@ -110,10 +109,8 @@ dd{margin:0;word-break:break-word;white-space:pre-wrap}
     <div class="brand"><svg><use href="#logo"/></svg><span><b>Chicas Libres</b><small>Internacional</small></span></div>
     <h1>Panel de denuncias</h1>
     <p>Acceso solo para el equipo autorizado.</p>
-    <label for="l-email">Correo</label>
-    <input type="email" id="l-email" required autocomplete="username">
-    <label for="l-pass">Contraseña</label>
-    <input type="password" id="l-pass" required autocomplete="current-password">
+    <label for="l-pass">Código de acceso</label>
+    <input type="password" id="l-pass" required inputmode="numeric" autocomplete="current-password" maxlength="100" style="letter-spacing:.3em;font-size:20px;text-align:center">
     <button class="btn btn-primary" id="l-btn">Entrar</button>
     <div class="msg" id="l-msg"></div>
   </form>
@@ -123,7 +120,7 @@ dd{margin:0;word-break:break-word;white-space:pre-wrap}
 <div id="app" class="hidden">
   <header class="top"><div class="in">
     <div class="brand"><svg><use href="#logo"/></svg><span><b>Chicas Libres</b><small>Panel de denuncias</small></span></div>
-    <div class="who"><span id="who"></span><button class="btn" id="logout">Salir</button></div>
+    <div class="who"><button class="btn" id="logout">Salir</button></div>
   </div></header>
   <main>
     <div class="title">
@@ -162,7 +159,16 @@ dd{margin:0;word-break:break-word;white-space:pre-wrap}
 <script>
 var SUPABASE_URL='https://nifrxfjpyelovhpqdzjh.supabase.co';
 var SUPABASE_KEY='sb_publishable_Rp5a739bGf48hKXao_kBoA_RaCUeFBs';
-var sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var FN=SUPABASE_URL+'/functions/v1/panel-admin';
+var codigo=sessionStorage.getItem('cli_admin')||'';
+async function api(accion,extra){
+  var r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY},body:JSON.stringify(Object.assign({accion:accion,codigo:codigo},extra||{}))});
+  var j={};try{j=await r.json()}catch(e){}
+  if(r.status===401||r.status===429){salir(r.status===429?'Demasiados intentos fallidos. Espera 15 minutos.':'Código incorrecto.');throw new Error('auth')}
+  if(!r.ok)throw new Error(j.error||r.status);
+  return j;
+}
+function salir(msg){codigo='';sessionStorage.removeItem('cli_admin');closeDrawer();$('app').classList.add('hidden');$('login').classList.remove('hidden');$('l-msg').textContent=msg||'';$('l-pass').value=''}
 var data=[],ESTADOS={nueva:'Nueva',en_revision:'En revisión',atendida:'Atendida',cerrada:'Cerrada'};
 var TIPOS=['Publicaron fotos íntimas sin permiso','Amenazas o sextorsión','Divulgación por WhatsApp/Telegram/Facebook','Suplantación de identidad','Acoso digital'];
 var EDADES=['Menor de 15','15-18','19-25','26-35','36-50','Mas de 50'];
@@ -174,29 +180,22 @@ function fecha(d){return new Date(d).toLocaleString('es',{day:'2-digit',month:'s
 function estadoChip(e){return '<span class="chip e-'+e+'">'+(ESTADOS[e]||e)+'</span>'}
 
 /* ---------- Sesión ---------- */
-async function boot(){
-  var s=(await sb.auth.getSession()).data.session;
-  if(!s){$('login').classList.remove('hidden');$('app').classList.add('hidden');return}
-  var ok=(await sb.rpc('es_admin')).data;
-  if(!ok){await sb.auth.signOut();$('l-msg').textContent='Esta cuenta no tiene permiso de administración.';$('login').classList.remove('hidden');return}
-  $('who').textContent=s.user.email;$('login').classList.add('hidden');$('app').classList.remove('hidden');load();
-}
+function boot(){if(!codigo){$('login').classList.remove('hidden');$('l-pass').focus();return}$('login').classList.add('hidden');$('app').classList.remove('hidden');load()}
 $('login-form').addEventListener('submit',async function(e){
   e.preventDefault();$('l-msg').textContent='';$('l-btn').disabled=true;
-  var r=await sb.auth.signInWithPassword({email:$('l-email').value.trim(),password:$('l-pass').value});
+  codigo=$('l-pass').value.trim();
+  try{await api('verificar');sessionStorage.setItem('cli_admin',codigo);boot()}
+  catch(err){if(err.message!=='auth')$('l-msg').textContent='No se pudo conectar. Inténtalo de nuevo.'}
   $('l-btn').disabled=false;
-  if(r.error){$('l-msg').textContent='Correo o contraseña incorrectos.';return}
-  boot();
 });
-$('logout').onclick=async function(){await sb.auth.signOut();location.reload()};
+$('logout').onclick=function(){salir('')};
 
 /* ---------- Datos ---------- */
 async function load(){
   $('refresh').disabled=true;
-  var r=await sb.from('denuncias').select('*').order('creado_en',{ascending:false});
+  try{data=(await api('listar')).datos;stats();render()}
+  catch(err){if(err.message!=='auth')alert('No se pudieron cargar las denuncias.')}
   $('refresh').disabled=false;
-  if(r.error){alert('No se pudieron cargar las denuncias: '+r.error.message);return}
-  data=r.data;stats();render();
 }
 $('refresh').onclick=load;
 ['q','f-estado','f-tipo'].forEach(function(id){$(id).addEventListener('input',render)});
@@ -248,14 +247,14 @@ async function open(id){
   $('drawer').querySelector('.x').onclick=closeDrawer;
   $('d-save').onclick=async function(){
     this.disabled=true;var est=$('d-estado').value,no=$('d-notas').value;
-    var r=await sb.from('denuncias').update({estado:est,notas:no}).eq('id',d.id);
+    var fail=false;try{await api('actualizar',{id:d.id,estado:est,notas:no})}catch(err){fail=true}
     this.disabled=false;
-    if(r.error){$('d-saved').style.color='var(--warn)';$('d-saved').textContent='Error al guardar';return}
+    if(fail){$('d-saved').style.color='var(--warn)';$('d-saved').textContent='Error al guardar';return}
     d.estado=est;d.notas=no;$('d-saved').style.color='';$('d-saved').textContent='Guardado ✓';stats();render();
   };
   if(d.evidencias.length){
-    var r=await sb.storage.from('evidencias').createSignedUrls(d.evidencias,600);
-    $('ev').innerHTML=(r.data||[]).map(function(f,i){
+    var urls=[];try{urls=(await api('firmar',{paths:d.evidencias})).urls}catch(err){}
+    $('ev').innerHTML=d.evidencias.map(function(_,i){var f={signedUrl:urls[i]};
       var name=d.evidencias[i].split('/').pop(),img=/\.(png|jpe?g|webp)$/i.test(name);
       if(!f.signedUrl)return '<a><div class="file">No disponible</div><span>'+esc(name)+'</span></a>';
       return '<a href="'+esc(f.signedUrl)+'" target="_blank" rel="noopener">'+(img?'<img src="'+esc(f.signedUrl)+'" alt="">':'<div class="file">'+esc(name.split('.').pop().toUpperCase())+'</div>')+'<span>'+esc(name)+' ↗</span></a>';
