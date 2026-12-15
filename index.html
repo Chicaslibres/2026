@@ -3,452 +3,612 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>ChicasLibres — Contra la Sextorsión</title>
-
-<meta name="description" content="ChicasLibres: información, acompañamiento y herramientas para denunciar sextorsión, difamación, hackeo y suplantación de identidad.">
+<title>Chicas Libres Internacional — Protección contra la extorsión y los delitos digitales</title>
+<meta name="description" content="Chicas Libres Internacional apoya a niñas, niños, adolescentes y jóvenes víctimas de sextorsión, extorsión, grooming, acoso, hackeo y suplantación de identidad. Denuncia de forma segura y confidencial.">
+<meta name="theme-color" content="#2a0f3d">
+<meta property="og:title" content="Chicas Libres Internacional">
+<meta property="og:description" content="Protección, orientación y denuncia segura frente a la extorsión y los delitos digitales contra niñas, niños y jóvenes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%23a34dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4 56 13v17c0 15-10 25-24 30C18 55 8 45 8 30V13Z' fill='url(%23g)'/%3E%3Cpath d='M20 38c8-2 14-8 17-18 2 6 6 9 11 9-6 3-10 8-12 15-4-5-9-7-16-6Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
 :root{
---pink-1:#ff1f7a;
---pink-2:#ff77c8;
---bg:#ffffff;
---muted:#6b6b6b;
---card:#fff0f6;
---maxw:1100px;
+  --ink:#1d1029;
+  --plum:#2a0f3d;
+  --plum-2:#3d1657;
+  --pink:#ff2e88;
+  --pink-soft:#ffe3f0;
+  --violet:#a34dff;
+  --muted:#6a5c77;
+  --line:#ecdff2;
+  --bg:#fffafc;
+  --card:#ffffff;
+  --ok:#0f9d6b;
+  --warn:#d6336c;
+  --radius:18px;
+  --maxw:1180px;
+  --grad:linear-gradient(120deg,var(--pink),var(--violet));
+  --shadow:0 20px 50px -20px rgba(61,22,87,.25);
 }
-
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,42px)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:12px}
+.lead{font-size:18px;color:var(--muted);max-width:640px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
 
-body{
-font-family: Inter,system-ui;
-margin:0;
-background:var(--bg);
-color:#222;
-line-height:1.6;
-}
+/* ---------- Intro animation ---------- */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,var(--plum-2),var(--plum) 70%);transition:opacity .7s ease,visibility .7s}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-inner{display:flex;flex-direction:column;align-items:center;gap:22px}
+.intro-mark{width:132px;height:132px}
+.intro-mark .shield{fill:none;stroke:url(#gi);stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.1s .15s cubic-bezier(.6,.1,.3,1) forwards}
+.intro-mark .shield-fill{fill:url(#gi);opacity:0;animation:fade .5s 1.05s forwards}
+.intro-mark .bird{fill:#fff;opacity:0;transform-origin:32px 34px;transform:translateY(8px) scale(.6);animation:fly .7s 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
+.intro-word{font-family:"Fraunces",serif;color:#fff;font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:.02em;opacity:0;transform:translateY(10px);animation:rise .7s 1.55s forwards}
+.intro-sub{color:#f3c7e0;font-size:12px;letter-spacing:.5em;text-transform:uppercase;opacity:0;animation:rise .7s 1.8s forwards;padding-left:.5em}
+.intro-line{width:0;height:2px;background:var(--grad);animation:grow .8s 1.9s forwards}
+.skip{position:absolute;bottom:24px;right:24px;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:99px;padding:8px 16px;font:inherit;font-size:13px;cursor:pointer}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes fly{to{opacity:1;transform:none}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes grow{to{width:160px}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}*{animation:none!important;transition:none!important}}
 
-.container{
-max-width:var(--maxw);
-margin:auto;
-padding:30px;
-}
+/* ---------- Top bars ---------- */
+.alertbar{background:var(--plum);color:#f8dcec;font-size:13.5px;text-align:center;padding:9px 16px}
+.alertbar strong{color:#fff}
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,250,252,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:40px;height:40px}
+.brand b{font-family:"Fraunces",serif;font-size:20px;display:block;line-height:1}
+.brand small{display:block;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.links a.btn-primary{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 30px -10px rgba(255,46,136,.6)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-sm{padding:10px 18px;font-size:14px}
+.exit{position:fixed;right:18px;bottom:18px;z-index:60;background:#fff;color:var(--warn);border:2px solid var(--warn);box-shadow:var(--shadow)}
+@media(max-width:900px){.links a:not(.btn){display:none}}
 
-.hero{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:30px;
-padding:50px;
-border-radius:20px;
-background:linear-gradient(135deg, rgba(255,31,122,0.06), rgba(255,247,250,0.45));
-box-shadow:0 10px 40px rgba(255,31,122,0.08);
-}
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:90px 0 80px}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(163,77,255,.18),transparent 65%)}
+.hero::after{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-260px;background:radial-gradient(circle,rgba(255,46,136,.14),transparent 65%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:700}
+.hero h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.badge-code{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 8px;font-size:13px;color:var(--muted);margin-bottom:24px;box-shadow:0 6px 20px -12px rgba(61,22,87,.3)}
+.badge-code span{background:var(--plum);color:#fff;border-radius:99px;padding:3px 10px;font-weight:700;letter-spacing:.04em;font-size:12px}
+.badge-code b{color:var(--ink);letter-spacing:.06em}
+.hero-card{background:var(--plum);color:#fff;border-radius:28px;padding:34px;box-shadow:var(--shadow);position:relative}
+.hero-card h3{font-size:24px}
+.hero-card ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.hero-card li{counter-increment:s;display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:#efdcf4}
+.hero-card li:first-child{border-top:0}
+.hero-card li::before{content:counter(s);flex:0 0 30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
+.trust{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;color:var(--muted);font-size:14px}
+.trust div{display:flex;align-items:center;gap:8px}
+.trust i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding:56px 0}}
 
-.brand h1{
-margin:0;
-font-size:48px;
-color:var(--pink-1);
-letter-spacing:1px;
-}
+/* ---------- Sections ---------- */
+section{padding:90px 0}
+.alt{background:#fff;border-block:1px solid var(--line)}
+.head{max-width:720px;margin-bottom:44px}
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:960px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card h3{font-size:21px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--pink-soft);display:grid;place-items:center;margin-bottom:18px;color:var(--pink)}
+.ico svg{width:24px;height:24px}
+.crime .tag{font-size:12px;font-weight:700;color:var(--violet);letter-spacing:.08em;text-transform:uppercase}
+.crime a{display:inline-block;margin-top:16px;font-weight:700;color:var(--pink);text-decoration:none;font-size:14.5px}
+.crime a:hover{text-decoration:underline}
 
-.brand p{
-font-size:18px;
-color:var(--muted);
-}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.quote{border-left:4px solid var(--pink);padding:6px 0 6px 22px;font-family:"Fraunces",serif;font-size:24px;margin:28px 0}
+.dos{display:grid;gap:12px}
+.do{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.do svg{flex:0 0 22px;margin-top:2px}
+.do.no svg{color:var(--warn)}
+.do.si svg{color:var(--ok)}
 
-.hero-cta{
-display:flex;
-flex-direction:column;
-gap:12px;
-}
+.resources .card a{display:inline-block;margin-top:14px;font-weight:700;color:var(--pink);text-decoration:none;font-size:14px}
+.resources .card small{display:block;color:var(--violet);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 
-.btn{
-padding:14px 22px;
-border-radius:10px;
-font-weight:700;
-text-decoration:none;
-display:inline-block;
-}
+/* ---------- Form ---------- */
+#denuncia{background:linear-gradient(180deg,var(--plum),#1b0929);color:#fff}
+#denuncia .lead{color:#dcc6e6}
+#denuncia .eyebrow{color:#ff8cc0}
+.form-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+@media(max-width:960px){.form-shell{grid-template-columns:1fr}}
+.side-note{display:grid;gap:14px;margin-top:28px}
+.side-note div{display:flex;gap:12px;color:#e9d8f0;font-size:14.5px}
+.side-note svg{flex:0 0 20px;color:#ff8cc0;margin-top:3px}
+.panel{scroll-margin-top:90px;background:#fff;color:var(--ink);border-radius:26px;padding:36px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+@media(max-width:620px){.panel{padding:24px}}
+.progress{display:flex;gap:8px;margin-bottom:26px}
+.progress span{flex:1;height:6px;border-radius:99px;background:var(--line);transition:background .3s}
+.progress span.on{background:var(--grad)}
+.step-label{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.step{display:none}
+.step.active{display:block;animation:rise .4s}
+.step h3{font-size:26px;margin-bottom:20px}
+.field{margin-bottom:18px}
+.field label,.field legend{display:block;font-weight:700;font-size:14.5px;margin-bottom:8px}
+.field .hint{font-weight:400;color:var(--muted);font-size:13px}
+fieldset{border:0;padding:0;margin:0}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 4px rgba(163,77,255,.15)}
+textarea{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:600;font-size:14px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);border-radius:99px;cursor:pointer;transition:all .2s;user-select:none}
+.chips input:checked+span{background:var(--plum);border-color:var(--plum);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--violet);outline-offset:2px}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500!important;font-size:14.5px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--pink);flex:0 0 20px}
+.notice{background:var(--pink-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;color:#7a1747;margin-bottom:18px}
+.nav-btns{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.err{color:var(--warn);font-size:13px;margin-top:6px;display:none}
+.field.invalid .err{display:block}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--warn)}
+.done{text-align:center;padding:20px 0}
+.file{width:100%;padding:12px;border:1.5px dashed var(--line);border-radius:12px;background:#fdf7fb;font:inherit;font-size:14px}
+.file-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.file-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#faf3f8;border-radius:10px;padding:8px 12px;font-size:13.5px}
+.file-list li.big{color:var(--warn)}
+.file-list button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px}
+.stars{display:inline-flex;flex-direction:row-reverse;gap:4px}
+.stars input{position:absolute;opacity:0}
+.stars label{font-size:34px;line-height:1;color:#e2d4ea;cursor:pointer;transition:color .15s;margin:0}
+.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:#ffb21e}
+.stars input:focus-visible+label{outline:3px solid var(--violet);border-radius:6px}
+.done .folio{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:24px;font-weight:700;letter-spacing:.08em;background:var(--pink-soft);color:var(--plum);border-radius:12px;padding:12px 22px;margin:14px 0}
+.form-error{display:none;background:#fff0f3;border:1px solid #f5b5c8;color:#9b1c47;padding:12px 14px;border-radius:12px;font-size:14px;margin-top:16px}
 
-.btn-primary{
-background:linear-gradient(90deg,var(--pink-1),var(--pink-2));
-color:white;
-box-shadow:0 8px 25px rgba(255,31,122,0.25);
-}
+/* ---------- FAQ / footer ---------- */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.faq{grid-template-columns:1fr}}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--pink);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:12px 0 0;font-size:15px}
+footer{background:var(--plum);color:#d9c3e4;padding:64px 0 32px;font-size:14.5px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer h4{color:#fff;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+footer a{text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:#fff}
+footer .brand b{color:#fff}
+footer .brand small{color:#bfa3cf}
+.code-box{margin-top:20px;display:inline-block;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 16px}
+.code-box small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#bfa3cf}
+.code-box b{color:#fff;font-size:17px;letter-spacing:.08em;font-family:ui-monospace,Menlo,monospace}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#b49cc2}
 
-.btn-outline{
-border:2px solid var(--pink-1);
-color:var(--pink-1);
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:18px;
-margin-top:30px;
-}
-
-.card{
-background:linear-gradient(180deg,white,var(--card));
-padding:20px;
-border-radius:12px;
-box-shadow:0 8px 25px rgba(0,0,0,0.05);
-}
-
-.card h3{
-color:var(--pink-1);
-margin-top:0;
-}
-
-section{
-margin:40px 0;
-}
-
-h2{
-color:var(--pink-1);
-margin-bottom:12px;
-}
-
-.steps{
-display:flex;
-flex-direction:column;
-gap:14px;
-}
-
-.step{
-display:flex;
-gap:14px;
-}
-
-.num{
-background:linear-gradient(90deg,var(--pink-1),var(--pink-2));
-color:white;
-width:45px;
-height:45px;
-border-radius:10px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:800;
-}
-
-.report-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:18px;
-margin-top:15px;
-}
-
-.report-card{
-background:#fff;
-border-radius:12px;
-padding:20px;
-border:1px solid rgba(255,31,122,0.1);
-box-shadow:0 6px 18px rgba(0,0,0,0.05);
-text-align:center;
-}
-
-.report-card h4{
-color:var(--pink-1);
-margin-top:0;
-}
-
-.report-card a{
-display:inline-block;
-margin-top:10px;
-padding:10px 16px;
-border-radius:8px;
-background:linear-gradient(90deg,var(--pink-1),var(--pink-2));
-color:white;
-text-decoration:none;
-font-weight:700;
-}
-
-.faq{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-
-details{
-padding:12px;
-background:white;
-border-radius:10px;
-border:1px solid rgba(0,0,0,0.05);
-}
-
-footer{
-margin-top:50px;
-padding:30px;
-text-align:center;
-color:var(--muted);
-font-size:14px;
-}
-
-@media(max-width:800px){
-
-.hero{
-flex-direction:column;
-align-items:flex-start;
-}
-
-.grid{
-grid-template-columns:1fr;
-}
-
-.report-grid{
-grid-template-columns:1fr;
-}
-
-.faq{
-grid-template-columns:1fr;
-}
-
-}
-
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
 </style>
 </head>
-
 <body>
 
-<div class="container">
+<!-- Logotipo reutilizable -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#a34dff"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <path d="M32 4 56 13v17c0 15-10 25-24 30C18 55 8 45 8 30V13Z" fill="url(#gl)"/>
+      <path d="M20 38c8-2 14-8 17-18 2 6 6 9 11 9-6 3-10 8-12 15-4-5-9-7-16-6Z" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
 
-<header class="hero">
-
-<div class="brand">
-
-<h1>ChicasLibres</h1>
-
-<p>
-Alza tu voz. Protege tu dignidad.<br>
-Un espacio creado para ayudar a víctimas de sextorsión,
-difamación, hackeo y suplantación de identidad.
-</p>
-
-<p>
-Aquí encontrarás orientación clara, recursos legales y
-formas seguras de denunciar delitos digitales.
-</p>
-
+<!-- Animación de entrada -->
+<div id="intro" role="presentation">
+  <div class="intro-inner">
+    <svg class="intro-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="gi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#a34dff"/></linearGradient></defs>
+      <path class="shield-fill" d="M32 4 56 13v17c0 15-10 25-24 30C18 55 8 45 8 30V13Z"/>
+      <path class="shield" d="M32 4 56 13v17c0 15-10 25-24 30C18 55 8 45 8 30V13Z"/>
+      <path class="bird" d="M20 38c8-2 14-8 17-18 2 6 6 9 11 9-6 3-10 8-12 15-4-5-9-7-16-6Z"/>
+    </svg>
+    <div class="intro-word">Chicas Libres</div>
+    <div class="intro-line"></div>
+    <div class="intro-sub">Internacional</div>
+  </div>
+  <button class="skip" type="button" onclick="hideIntro()">Saltar</button>
 </div>
 
-<div class="hero-cta">
+<a class="btn btn-sm exit" href="https://www.google.com/search?q=clima" title="Sale de esta página de inmediato (tecla Esc)">✕ Salida rápida</a>
 
-<a class="btn btn-primary"
-href="https://docs.google.com/forms/d/e/1FAIpQLScgsUlijBvpZk_3UCugtzS4RkDrCqtOicpngC2nwBQa5EY1sQ/viewform"
-target="_blank"
-rel="noopener">
+<div class="alertbar">¿Estás en peligro inmediato? Llama al <strong>911</strong> (EE. UU. y México) o al número de emergencias de tu país. <strong>No pagues a quien te extorsiona.</strong></div>
 
-HACER DENUNCIA ONLINE
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Chicas Libres</b><small>Internacional</small></span></a>
+    <div class="links">
+      <a href="#delitos">Delitos digitales</a>
+      <a href="#que-hacer">Qué hacer</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="btn btn-primary btn-sm" href="#denuncia">Denunciar</a>
+    </div>
+  </div>
+</nav>
 
-</a>
-
-<a class="btn btn-outline" href="#recursos">
-VER RECURSOS
-</a>
-
-</div>
-
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="badge-code"><span>Código de trabajo</span><b>ABR35939512</b></div>
+      <h1>Ninguna niña, niño o joven debería <em>enfrentar solo</em> la extorsión digital.</h1>
+      <p class="lead">Chicas Libres Internacional orienta y acompaña a niñas, niños, adolescentes y jóvenes que viven sextorsión, extorsión, acoso, hackeo o suplantación de identidad. Recibimos tu denuncia de forma confidencial y te ayudamos a dar el siguiente paso.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#denuncia">Hacer una denuncia digital →</a>
+        <a class="btn btn-ghost" href="#que-hacer">Qué hacer ahora mismo</a>
+      </div>
+      <div class="trust">
+        <div><i></i>Denuncia confidencial</div>
+        <div><i></i>Atención gratuita</div>
+        <div><i></i>Sin costo</div>
+      </div>
+    </div>
+    <aside class="hero-card reveal" aria-label="Primeros pasos">
+      <h3>Si te están amenazando</h3>
+      <ol>
+        <li>No pagues ni envíes más contenido. Pagar casi nunca detiene la amenaza.</li>
+        <li>No borres nada: guarda capturas, usuarios, enlaces y fechas.</li>
+        <li>Bloquea y reporta la cuenta en la plataforma.</li>
+        <li>Cuéntaselo a un adulto de confianza.</li>
+        <li>Haz tu denuncia aquí y te orientamos.</li>
+      </ol>
+    </aside>
+  </div>
 </header>
 
-<div class="grid">
-
-<div class="card">
-<h3>Protección inmediata</h3>
-<p>Guías prácticas para detener amenazas digitales y recuperar tu privacidad.</p>
-</div>
-
-<div class="card">
-<h3>Acompañamiento legal</h3>
-<p>Conexión con organizaciones y expertos en delitos informáticos.</p>
-</div>
-
-<div class="card">
-<h3>Borrado de contenido</h3>
-<p>Solicitudes para eliminar imágenes íntimas y contenido difundido sin consentimiento.</p>
-</div>
-
-</div>
-
-<main>
-
-<section>
-
-<h2>¿Qué es la sextorsión?</h2>
-
-<p>
-La sextorsión es una forma grave de violencia digital en la que una persona amenaza
-con publicar imágenes o videos íntimos para exigir dinero, favores o más contenido.
-</p>
-
-<p>
-Este delito puede generar miedo, ansiedad, vergüenza y aislamiento.
-Pero es importante recordar algo:
-</p>
-
-<p><strong>la responsabilidad siempre es del agresor.</strong></p>
-
+<section class="alt" id="delitos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Qué atendemos</span>
+      <h2>Delitos digitales que puedes denunciar</h2>
+      <p class="lead">Si alguien te amenaza, te engaña o usa tu identidad en internet, no es tu culpa. La responsabilidad siempre es de quien agrede.</p>
+    </div>
+    <div class="grid g4">
+      <article class="card crime reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><span class="tag">Prioridad</span><h3>Sextorsión</h3><p>Amenazas de publicar fotos o videos íntimos para exigir dinero, más contenido o favores.</p><a href="#denuncia" data-tipo="sextorsion">Denunciar sextorsión →</a></article>
+      <article class="card crime reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="tag">Amenazas</span><h3>Extorsión</h3><p>Exigencias de dinero bajo amenaza contra ti, tu familia o tu reputación.</p><a href="#denuncia" data-tipo="extorsion">Denunciar extorsión →</a></article>
+      <article class="card crime reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><span class="tag">Menores</span><h3>Grooming</h3><p>Una persona adulta se gana tu confianza en línea con fines sexuales o de manipulación.</p><a href="#denuncia" data-tipo="grooming">Denunciar grooming →</a></article>
+      <article class="card crime reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><span class="tag">Hostigamiento</span><h3>Ciberacoso</h3><p>Mensajes, burlas o amenazas repetidas en redes sociales, juegos o chats.</p><a href="#denuncia" data-tipo="ciberacoso">Denunciar acoso →</a></article>
+      <article class="card crime reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></div><span class="tag">Reputación</span><h3>Difamación</h3><p>Publicación de información falsa o contenido que daña tu nombre o tu imagen.</p><a href="#denuncia" data-tipo="difamacion">Denunciar difamación →</a></article>
+      <article class="card crime reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M14 10h4M14 14h4M6 16c.6-1.5 1.7-2 3-2s2.4.5 3 2"/></svg></div><span class="tag">Identidad</span><h3>Suplantación</h3><p>Perfiles falsos con tu nombre, fotos o datos personales.</p><a href="#denuncia" data-tipo="suplantacion">Denunciar suplantación →</a></article>
+      <article class="card crime reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><span class="tag">Cuentas</span><h3>Hackeo de redes</h3><p>Acceso ilegal o robo de tus cuentas de redes sociales, correo o juegos.</p><a href="#denuncia" data-tipo="hackeo">Denunciar hackeo →</a></article>
+      <article class="card crime reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></div><span class="tag">Otros</span><h3>Otro delito digital</h3><p>Cualquier otra situación en línea que te haga sentir en peligro.</p><a href="#denuncia" data-tipo="otro">Hacer una denuncia →</a></article>
+    </div>
+  </div>
 </section>
 
-<section>
-
-<h2>Qué hacer inmediatamente</h2>
-
-<div class="steps">
-
-<div class="step">
-<div class="num">1</div>
-<div>No pagues ni negocies con el extorsionador.</div>
-</div>
-
-<div class="step">
-<div class="num">2</div>
-<div>Guarda evidencia: capturas de pantalla, perfiles, URLs.</div>
-</div>
-
-<div class="step">
-<div class="num">3</div>
-<div>Cambia contraseñas y activa verificación en dos pasos.</div>
-</div>
-
-<div class="step">
-<div class="num">4</div>
-<div>Denuncia el contenido en las plataformas.</div>
-</div>
-
-<div class="step">
-<div class="num">5</div>
-<div>Busca apoyo legal o psicológico.</div>
-</div>
-
-</div>
-
+<section id="que-hacer">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Guía rápida</span>
+      <h2>¿Qué es la sextorsión y cómo actuar?</h2>
+      <p class="lead">Es una forma grave de violencia digital: alguien amenaza con difundir imágenes o videos íntimos —reales o falsos, incluso hechos con inteligencia artificial— para obligarte a pagar o a enviar más.</p>
+      <p class="quote">Sentir miedo o vergüenza es normal. Pero la culpa nunca es tuya: es de quien te extorsiona.</p>
+      <p style="color:var(--muted)">Si eres madre, padre o docente: escucha sin juzgar, no castigues quitando el teléfono de golpe y ayuda a guardar la evidencia antes de bloquear.</p>
+    </div>
+    <div class="dos reveal">
+      <div class="do no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><div><b>No pagues ni negocies.</b> Pagar suele aumentar las exigencias.</div></div>
+      <div class="do no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><div><b>No envíes más fotos ni videos</b>, aunque te lo exijan.</div></div>
+      <div class="do no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><div><b>No borres la conversación</b> antes de guardar las pruebas.</div></div>
+      <div class="do si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg><div><b>Guarda evidencia:</b> capturas de pantalla, nombre de usuario, enlaces al perfil y fechas.</div></div>
+      <div class="do si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg><div><b>Protege tus cuentas:</b> cambia contraseñas y activa la verificación en dos pasos.</div></div>
+      <div class="do si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg><div><b>Reporta y bloquea</b> la cuenta en la plataforma.</div></div>
+      <div class="do si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg><div><b>Pide ayuda</b> a un adulto de confianza y haz tu denuncia.</div></div>
+    </div>
+  </div>
 </section>
 
-<section id="otras-denuncias">
+<section id="denuncia">
+  <div class="wrap form-shell">
+    <div class="reveal">
+      <span class="eyebrow">Denuncia digital</span>
+      <h2>Denuncia de sextorsión y difusión de contenido íntimo</h2>
+      <p class="lead">Este formulario es <b style="color:#fff">confidencial y seguro</b>. Si estás siendo víctima de sextorsión, amenazas, acoso digital o han publicado tus fotos íntimas sin tu consentimiento, aquí puedes hacer una denuncia.</p>
+      <p style="color:#e9d8f0;margin:22px 0 10px">Nuestro equipo de <b style="color:#fff">Chicas Libres</b> revisará tu caso y te brindará apoyo gratuito en:</p>
+      <div class="side-note" style="margin-top:0">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg>Eliminación de contenido íntimo en redes y sitios web</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg>Asesoramiento legal básico</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg>Acompañamiento psicológico virtual</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg>Gestión de denuncias nacionales e internacionales</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg>Orientación para actuar de forma segura</div>
+      </div>
+      <p style="color:#dcc6e6;font-size:14.5px;margin-top:22px">Tu información <b style="color:#fff">no será compartida</b> con terceros y solo será utilizada para ayudarte a detener la situación y proteger tu bienestar.</p>
+    </div>
 
-<h2>Otras denuncias</h2>
+    <div class="panel reveal">
+      <form id="form" novalidate>
+        <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
 
-<p>
-Además de la sextorsión, existen otros delitos digitales que pueden afectar tu reputación,
-privacidad y seguridad en internet.
-</p>
+        <!-- Paso 1 -->
+        <div class="step active" data-step="1">
+          <div class="step-label">Paso 1 de 3</div>
+          <h3>Sobre ti</h3>
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" maxlength="200" required autocomplete="email" placeholder="tucorreo@ejemplo.com">
+            <div class="err">Escribe un correo válido.</div>
+            <p class="hint" style="font-size:13px;color:var(--muted);margin:6px 0 0">Se registra junto con tu respuesta, como en el formulario anterior. Solo lo verá nuestro equipo.</p>
+          </div>
+          <div class="field">
+            <label for="nombre">¿Cómo te gustaría que te llamemos? <span class="hint">(Opcional)</span></label>
+            <input type="text" id="nombre" name="nombre" maxlength="120">
+          </div>
+          <div class="field">
+            <fieldset>
+              <legend>¿Cuál es tu rango de edad?</legend>
+              <div class="chips">
+                <label><input type="radio" name="rango_edad" value="Menor de 15"><span>Menor de 15</span></label>
+                <label><input type="radio" name="rango_edad" value="15-18"><span>15-18</span></label>
+                <label><input type="radio" name="rango_edad" value="19-25"><span>19-25</span></label>
+                <label><input type="radio" name="rango_edad" value="26-35"><span>26-35</span></label>
+                <label><input type="radio" name="rango_edad" value="36-50"><span>36-50</span></label>
+                <label><input type="radio" name="rango_edad" value="Mas de 50"><span>Más de 50</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="field">
+            <label for="pais">¿En qué país te encuentras?</label>
+            <input type="text" id="pais" name="pais" maxlength="80" autocomplete="country-name">
+          </div>
+          <div class="nav-btns"><span></span><button type="button" class="btn btn-primary" data-next>Continuar →</button></div>
+        </div>
 
-<div class="report-grid">
+        <!-- Paso 2 -->
+        <div class="step" data-step="2">
+          <div class="step-label">Paso 2 de 3</div>
+          <h3>Tu situación</h3>
+          <div class="field">
+            <fieldset>
+              <legend>¿Qué tipo de situación estás denunciando?</legend>
+              <div class="chips" id="tipos">
+                <label><input type="radio" name="tipo_situacion" value="Publicaron fotos íntimas sin permiso"><span>Publicaron fotos íntimas sin permiso</span></label>
+                <label><input type="radio" name="tipo_situacion" value="Amenazas o sextorsión"><span>Amenazas o sextorsión</span></label>
+                <label><input type="radio" name="tipo_situacion" value="Divulgación por WhatsApp/Telegram/Facebook"><span>Divulgación por WhatsApp/Telegram/Facebook</span></label>
+                <label><input type="radio" name="tipo_situacion" value="Suplantación de identidad"><span>Suplantación de identidad</span></label>
+                <label><input type="radio" name="tipo_situacion" value="Acoso digital"><span>Acoso digital</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="field">
+            <label for="evidencias">Sube en este apartado las pruebas (chats, número, historial de llamadas, etc.)</label>
+            <input type="file" id="evidencias" multiple accept="image/png,image/jpeg,image/webp,image/heic,application/pdf,text/plain" class="file">
+            <p class="hint" style="font-size:13px;color:var(--muted);margin:6px 0 0">Hasta 10 archivos (imágenes, PDF o texto). Máximo 10 MB cada uno. No incluyas fotos o videos íntimos.</p>
+            <ul id="file-list" class="file-list"></ul>
+            <div class="err" id="file-err">Revisa los archivos.</div>
+          </div>
+          <div class="field">
+            <label for="enlaces_contenido">Contenido íntimo que deseas borrar de internet</label>
+            <div class="notice" style="margin-bottom:10px">Por tu seguridad, <b>no subas aquí el contenido íntimo</b>. Pega los <b>enlaces</b> donde está publicado y nosotros gestionamos la eliminación. Para bloquearlo en las principales redes sin enviar la imagen a nadie, usa <a href="https://takeitdown.ncmec.org/es/" target="_blank" rel="noopener">Take It Down</a> (menores de 18) o <a href="https://stopncii.org/?lang=es-mx" target="_blank" rel="noopener">StopNCII</a> (mayores de 18).</div>
+            <textarea id="enlaces_contenido" name="enlaces_contenido" maxlength="4000" style="min-height:90px" placeholder="https://..."></textarea>
+          </div>
+          <div class="nav-btns"><button type="button" class="btn btn-ghost" data-prev>← Atrás</button><button type="button" class="btn btn-primary" data-next>Continuar →</button></div>
+        </div>
 
-<div class="report-card">
+        <!-- Paso 3 -->
+        <div class="step" data-step="3">
+          <div class="step-label">Paso 3 de 3</div>
+          <h3>Servicios y contacto</h3>
+          <div class="field">
+            <fieldset>
+              <legend>¿Qué servicios gratuitos deseas recibir?</legend>
+              <div class="chips" id="servicios">
+                <label><input type="checkbox" value="Atención psicológica"><span>Atención psicológica</span></label>
+                <label><input type="checkbox" value="Eliminación de contenido íntimo"><span>Eliminación de contenido íntimo</span></label>
+                <label><input type="checkbox" value="Denuncia anónima"><span>Denuncia anónima</span></label>
+                <label><input type="checkbox" value="Denuncia presencial"><span>Denuncia presencial</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="field">
+            <label for="contacto">Te contactaremos vía Facebook o Telegram. Escribe tu número o perfil de Facebook</label>
+            <input type="text" id="contacto" name="contacto" maxlength="300">
+          </div>
+          <div class="field">
+            <fieldset>
+              <legend>Califícanos</legend>
+              <div class="stars" id="stars">
+                <input type="radio" name="calificacion" id="s5" value="5"><label for="s5" title="5">★</label>
+                <input type="radio" name="calificacion" id="s4" value="4"><label for="s4" title="4">★</label>
+                <input type="radio" name="calificacion" id="s3" value="3"><label for="s3" title="3">★</label>
+                <input type="radio" name="calificacion" id="s2" value="2"><label for="s2" title="2">★</label>
+                <input type="radio" name="calificacion" id="s1" value="1"><label for="s1" title="1">★</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="form-error" id="form-error" role="alert"></div>
+          <div class="nav-btns"><button type="button" class="btn btn-ghost" data-prev>← Atrás</button><button type="submit" class="btn btn-primary" id="submit">Enviar denuncia</button></div>
+        </div>
 
-<h4>Difamación</h4>
-
-<p>
-Publicación de información falsa o contenido que daña tu reputación.
-</p>
-
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSdYM5hlFx0UzluVPzJFKZHrcW4mtzZPEpS73411UnSDHyo5Tg/viewform?usp=header"
-target="_blank"
-rel="noopener">
-Denuncia por difamación
-</a>
-
-</div>
-
-<div class="report-card">
-
-<h4>Suplantación de identidad</h4>
-
-<p>
-Cuando alguien crea un perfil falso usando tu nombre, fotos o información.
-</p>
-
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSdYM5hlFx0UzluVPzJFKZHrcW4mtzZPEpS73411UnSDHyo5Tg/viewform?usp=header"
-target="_blank"
-rel="noopener">
-Denuncia por suplantación de identidad
-</a>
-
-</div>
-
-<div class="report-card">
-
-<h4>Hackeo de redes sociales</h4>
-
-<p>
-Acceso ilegal a tus cuentas o robo de tu perfil digital.
-</p>
-
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSdYM5hlFx0UzluVPzJFKZHrcW4mtzZPEpS73411UnSDHyo5Tg/viewform?usp=header"
-target="_blank"
-rel="noopener">
-Denuncia por hackeo de redes sociales
-</a>
-
-</div>
-
-</div>
-
+        <!-- Éxito -->
+        <div class="step" data-step="ok">
+          <div class="done">
+            <svg width="64" height="64" style="margin:0 auto"><use href="#logo"/></svg>
+            <h3 style="margin-top:18px">Recibimos tu denuncia</h3>
+            <p style="color:var(--muted)">Guarda este número de folio. Te servirá para dar seguimiento:</p>
+            <div class="folio" id="folio">—</div>
+            <p style="color:var(--muted);font-size:14.5px">Mientras tanto: no pagues, no borres la evidencia y, si estás en peligro, llama al 911. Si eres menor de edad y circulan imágenes tuyas, usa <a href="https://takeitdown.ncmec.org/es/" target="_blank" rel="noopener">Take It Down</a> para bloquear su difusión.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 </section>
 
-<section id="recursos">
-
-<h2>Recursos de ayuda</h2>
-
-<p>
-Estas organizaciones pueden ofrecer orientación legal,
-acompañamiento psicológico y ayuda para eliminar contenido.
-</p>
-
-<ul>
-<li>Organizaciones de defensa digital</li>
-<li>ONG contra violencia en internet</li>
-<li>Centros de apoyo psicológico</li>
-<li>Plataformas para solicitar eliminación de contenido</li>
-</ul>
-
+<section class="alt resources" id="recursos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Recursos</span>
+      <h2>Ayuda que puedes usar hoy</h2>
+      <p class="lead">Herramientas oficiales y gratuitas para detener la difusión de contenido y reportar a quien agrede.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal"><small>Menores de 18</small><h3>Take It Down</h3><p>Servicio del NCMEC que ayuda a eliminar o bloquear imágenes íntimas de menores en las principales plataformas, sin enviar la imagen.</p><a href="https://takeitdown.ncmec.org/es/" target="_blank" rel="noopener">Ir a Take It Down →</a></div>
+      <div class="card reveal"><small>Mayores de 18</small><h3>StopNCII.org</h3><p>Crea una "huella digital" de tus imágenes íntimas para que las plataformas asociadas impidan que se publiquen.</p><a href="https://stopncii.org/?lang=es-mx" target="_blank" rel="noopener">Ir a StopNCII →</a></div>
+      <div class="card reveal"><small>Estados Unidos</small><h3>CyberTipline</h3><p>Reporta la explotación sexual infantil en línea al Centro Nacional para Niños Desaparecidos y Explotados. Tel. 1‑800‑843‑5678.</p><a href="https://report.cybertip.org/" target="_blank" rel="noopener">Reportar en CyberTipline →</a></div>
+      <div class="card reveal"><small>Estados Unidos</small><h3>FBI — IC3</h3><p>Denuncia ante el FBI los delitos por internet, incluida la sextorsión financiera.</p><a href="https://www.ic3.gov/" target="_blank" rel="noopener">Ir a IC3 →</a></div>
+      <div class="card reveal"><small>México</small><h3>Denuncia 088</h3><p>Línea de la Guardia Nacional para denunciar delitos, incluidos los cibernéticos. Disponible las 24 horas.</p><a href="tel:088">Llamar al 088 →</a></div>
+      <div class="card reveal"><small>Plataformas</small><h3>Reporta en la app</h3><p>Instagram, TikTok, WhatsApp, Snapchat y Discord tienen opciones para reportar amenazas y desnudos no consentidos. Reporta y luego bloquea.</p><a href="#denuncia">Te ayudamos a hacerlo →</a></div>
+    </div>
+  </div>
 </section>
 
-<section>
-
-<h2>Preguntas frecuentes</h2>
-
-<div class="faq">
-
-<details>
-<summary>¿Qué hago si ya publicaron el contenido?</summary>
-<p>Busca ayuda profesional y solicita eliminación a la plataforma.</p>
-</details>
-
-<details>
-<summary>¿Debo pagar al extorsionador?</summary>
-<p>No. Pagar no garantiza que el contenido no se publique.</p>
-</details>
-
-<details>
-<summary>¿Qué pruebas debo guardar?</summary>
-<p>Capturas de pantalla, enlaces, perfiles y mensajes.</p>
-</details>
-
-<details>
-<summary>¿La denuncia es confidencial?</summary>
-<p>Muchas organizaciones ofrecen procesos confidenciales.</p>
-</details>
-
-</div>
-
+<section id="preguntas">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Preguntas frecuentes</span><h2>Resolvemos tus dudas</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>¿Debo pagar al extorsionador?</summary><p>No. Pagar no garantiza que el contenido se borre y suele provocar más exigencias. Deja de responder, guarda pruebas y denuncia.</p></details>
+      <details class="reveal"><summary>¿Qué hago si ya publicaron el contenido?</summary><p>Repórtalo en la plataforma, usa Take It Down (menores) o StopNCII (adultos) y haz tu denuncia con nosotros para recibir orientación.</p></details>
+      <details class="reveal"><summary>¿Qué pruebas debo guardar?</summary><p>Capturas de pantalla de los mensajes, el nombre de usuario y el enlace al perfil, números de teléfono, fechas y cualquier dato de pago. No guardes ni compartas las imágenes íntimas.</p></details>
+      <details class="reveal"><summary>¿Mi denuncia es confidencial?</summary><p>Sí. Solo nuestro equipo puede verla, incluido tu correo, y no se comparte con terceros. Nunca te pediremos que subas fotos o videos íntimos.</p></details>
+      <details class="reveal"><summary>Soy menor de edad, ¿me van a regañar?</summary><p>No. Lo que te pasó no es tu culpa. Te recomendamos contárselo a un adulto de confianza; nosotros también podemos orientarle.</p></details>
+      <details class="reveal"><summary>¿Ustedes sustituyen a la policía?</summary><p>No. Te orientamos y acompañamos, y si hace falta te ayudamos a llegar a las autoridades correspondientes de tu país.</p></details>
+    </div>
+  </div>
 </section>
-
-</main>
 
 <footer>
-
-<p>
-© 2026 ChicasLibres — Espacio informativo contra la violencia digital.
-</p>
-
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#inicio"><svg aria-hidden="true" style="width:40px;height:40px"><use href="#logo"/></svg><span><b>Chicas Libres</b><small>Internacional</small></span></a>
+        <p style="margin-top:16px;max-width:380px">Organización de apoyo a niñas, niños, adolescentes y jóvenes víctimas de extorsión y delitos digitales.</p>
+        <div class="code-box"><small>Código de trabajo · EE. UU.</small><b>ABR35939512</b></div>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <a href="#delitos">Delitos digitales</a>
+        <a href="#que-hacer">Qué hacer</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </div>
+      <div>
+        <h4>Denunciar</h4>
+        <a href="#denuncia">Formulario de denuncia</a>
+        <a href="https://takeitdown.ncmec.org/es/" target="_blank" rel="noopener">Take It Down</a>
+        <a href="https://report.cybertip.org/" target="_blank" rel="noopener">CyberTipline</a>
+        <a href="tel:911">Emergencias: 911</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="y">2026</span> Chicas Libres Internacional. Todos los derechos reservados.</span>
+      <span>Código de trabajo: ABR35939512</span>
+    </div>
+  </div>
 </footer>
 
-</div>
+<script>
+/* ---------- Intro ---------- */
+function hideIntro(){var i=document.getElementById('intro');if(i)i.classList.add('hide');try{sessionStorage.setItem('cli_intro','1')}catch(e){}}
+(function(){
+  var seen=false;try{seen=sessionStorage.getItem('cli_intro')}catch(e){}
+  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('intro').style.display='none';return}
+  setTimeout(hideIntro,3000);
+})();
+document.getElementById('y').textContent=new Date().getFullYear();
 
+/* ---------- Salida rápida (Esc) ---------- */
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!e.target.closest('form'))location.replace('https://www.google.com/search?q=clima')});
+document.querySelector('.exit').addEventListener('click',function(e){e.preventDefault();location.replace(this.href)});
+
+/* ---------- Reveal on scroll ---------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+/* ---------- Formulario ---------- */
+var SUPABASE_URL='https://nifrxfjpyelovhpqdzjh.supabase.co';
+var SUPABASE_KEY='sb_publishable_Rp5a739bGf48hKXao_kBoA_RaCUeFBs';
+var MAX_FILES=10,MAX_SIZE=10*1024*1024;
+var form=document.getElementById('form'),steps=[].slice.call(form.querySelectorAll('.step')),bars=form.querySelectorAll('.progress span'),cur=1,files=[];
+function show(n){cur=n;steps.forEach(function(s){s.classList.toggle('active',s.dataset.step==String(n))});bars.forEach(function(b,i){b.classList.toggle('on',n==='ok'||i<n)});form.closest('.panel').scrollIntoView({behavior:'smooth',block:'start'})}
+function val(id){return document.getElementById(id).value.trim()}
+function radio(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
+function mark(id,bad){var f=document.getElementById(id).closest('.field');f.classList.toggle('invalid',bad);if(bad)document.getElementById(id).focus();return !bad}
+function validate(n){
+  if(n===1)return mark('email',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email')));
+  if(n===2){var bad=files.length>MAX_FILES||files.some(function(f){return f.size>MAX_SIZE});
+    document.getElementById('file-err').textContent=files.length>MAX_FILES?'Máximo 10 archivos.':'Cada archivo debe pesar 10 MB o menos.';
+    return mark('evidencias',bad)}
+  return true;
+}
+form.addEventListener('click',function(e){
+  if(e.target.matches('[data-next]')&&validate(cur))show(cur+1);
+  if(e.target.matches('[data-prev]'))show(cur-1);
+  if(e.target.matches('[data-rm]')){files.splice(+e.target.dataset.rm,1);renderFiles()}
+});
+function renderFiles(){
+  document.getElementById('file-list').innerHTML=files.map(function(f,i){var big=f.size>MAX_SIZE;return '<li'+(big?' class="big"':'')+'><span>'+f.name.replace(/[<>&"]/g,'')+' · '+(f.size/1048576).toFixed(1)+' MB'+(big?' (muy pesado)':'')+'</span><button type="button" data-rm="'+i+'" aria-label="Quitar">✕</button></li>'}).join('');
+}
+document.getElementById('evidencias').addEventListener('change',function(){files=files.concat([].slice.call(this.files)).slice(0,MAX_FILES+5);this.value='';renderFiles()});
+var TIPO_MAP={sextorsion:'Amenazas o sextorsión',extorsion:'Amenazas o sextorsión',grooming:'Acoso digital',ciberacoso:'Acoso digital',difamacion:'Divulgación por WhatsApp/Telegram/Facebook',suplantacion:'Suplantación de identidad',hackeo:'Suplantación de identidad'};
+function preset(t){var v=TIPO_MAP[t];if(!v)return;var r=form.querySelector('input[name="tipo_situacion"][value="'+v+'"]');if(r)r.checked=true}
+document.querySelectorAll('[data-tipo]').forEach(function(a){a.addEventListener('click',function(){preset(this.dataset.tipo);if(cur!=='ok')show(1)})});
+preset(new URLSearchParams(location.search).get('tipo'));
+
+function uuid(){return crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)})}
+function safeName(n,i){var ext=(n.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'bin';return 'prueba-'+(i+1)+'.'+ext}
+function upload(dir,f,i){
+  var path='envios/'+dir+'/'+safeName(f.name,i);
+  return fetch(SUPABASE_URL+'/storage/v1/object/evidencias/'+path,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':f.type||'application/octet-stream','x-upsert':'false'},body:f})
+    .then(function(r){if(!r.ok)throw new Error('archivo');return path});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!validate(1)){show(1);return}
+  if(!validate(2)){show(2);return}
+  var btn=document.getElementById('submit'),err=document.getElementById('form-error');
+  err.style.display='none';btn.disabled=true;btn.textContent=files.length?'Subiendo pruebas…':'Enviando…';
+  var dir=uuid();
+  Promise.all(files.map(function(f,i){return upload(dir,f,i)}))
+  .then(function(paths){
+    btn.textContent='Enviando…';
+    var p={email:val('email'),nombre:val('nombre'),rango_edad:radio('rango_edad'),pais:val('pais'),tipo_situacion:radio('tipo_situacion'),
+      evidencias:paths,enlaces_contenido:val('enlaces_contenido'),
+      servicios:[].map.call(document.querySelectorAll('#servicios input:checked'),function(i){return i.value}),
+      contacto:val('contacto'),calificacion:radio('calificacion')};
+    return fetch(SUPABASE_URL+'/rest/v1/rpc/crear_denuncia',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY},body:JSON.stringify({p:p})});
+  })
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(folio){document.getElementById('folio').textContent=folio;form.reset();files=[];renderFiles();show('ok')})
+  .catch(function(){err.textContent='No pudimos enviar tu denuncia. Revisa tu conexión y que cada archivo sea imagen, PDF o texto de máximo 10 MB. Si estás en peligro, llama al 911.';err.style.display='block'})
+  .finally(function(){btn.disabled=false;btn.textContent='Enviar denuncia'});
+});
+</script>
 </body>
 </html>
