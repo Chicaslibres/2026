@@ -94,6 +94,40 @@ dd{margin:0;word-break:break-word;white-space:pre-wrap}
 .manage{display:grid;gap:10px}
 .manage textarea{min-height:110px;width:100%}
 .saved{color:var(--ok);font-size:13px;margin-left:8px}
+
+/* ---------- Ultra responsive ---------- */
+html{-webkit-text-size-adjust:100%}
+.toolbar select{min-width:0;max-width:100%}
+@media(max-width:760px){
+  header.top .in,main{padding-left:16px;padding-right:16px}
+  main{padding-top:20px}
+  .title h2{font-size:26px}
+  .title>div:last-child{width:100%}
+  .title>div:last-child .btn{flex:1;justify-content:center}
+  .kpi{padding:14px 16px}
+  .kpi b{font-size:26px}
+  input,select,textarea{font-size:16px}
+  .toolbar input{min-width:0;flex-basis:100%}
+  .toolbar select{flex:1 1 140px}
+  .tablebox{background:none;border:0;overflow:visible}
+  table{min-width:0}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr.row{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:12px 14px}
+  td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:14px;text-align:right;word-break:break-word}
+  td::before{content:attr(data-l);color:var(--muted);font-weight:600;font-size:12.5px;text-align:left;flex:0 0 auto}
+  tr.row:hover td{background:none}
+  td.mono::before{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+  #drawer{padding:20px 18px 40px}
+  dl{grid-template-columns:1fr;gap:2px}
+  dd{margin-bottom:10px}
+}
+@media(max-width:420px){
+  .kpis{gap:10px}
+  .charts .bar{grid-template-columns:1fr 70px 24px}
+  .login-card{padding:26px 22px}
+  .brand small{letter-spacing:.18em}
+}
 </style>
 </head>
 <body>
@@ -222,7 +256,7 @@ function render(){
   var list=filtered();
   $('count').textContent=list.length+' de '+data.length+' respuestas';
   $('empty').classList.toggle('hidden',list.length>0);
-  $('rows').innerHTML=list.map(function(d){return '<tr class="row" data-id="'+d.id+'"><td>'+fecha(d.creado_en)+'</td><td class="mono">'+esc(d.folio)+'</td><td>'+esc(d.email)+'</td><td>'+esc(d.nombre||'—')+'</td><td>'+esc(d.rango_edad||'—')+'</td><td>'+esc(d.pais||'—')+'</td><td>'+esc(d.tipo_situacion||'—')+'</td><td>'+(d.evidencias.length||'—')+'</td><td>'+estadoChip(d.estado)+'</td></tr>'}).join('');
+  $('rows').innerHTML=list.map(function(d){return '<tr class="row" data-id="'+d.id+'"><td data-l="Fecha">'+fecha(d.creado_en)+'</td><td data-l="Folio" class="mono">'+esc(d.folio)+'</td><td data-l="Correo">'+esc(d.email)+'</td><td data-l="Nombre">'+esc(d.nombre||'—')+'</td><td data-l="Edad">'+esc(d.rango_edad||'—')+'</td><td data-l="País">'+esc(d.pais||'—')+'</td><td data-l="Situación">'+esc(d.tipo_situacion||'—')+'</td><td data-l="Pruebas">'+(d.evidencias.length||'—')+'</td><td data-l="Estado">'+estadoChip(d.estado)+'</td></tr>'}).join('');
 }
 $('rows').addEventListener('click',function(e){var tr=e.target.closest('tr.row');if(tr)open(tr.dataset.id)});
 

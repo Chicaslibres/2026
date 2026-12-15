@@ -217,6 +217,55 @@ footer .brand small{color:#bfa3cf}
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
+
+/* ---------- Ultra responsive ---------- */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+.exit-s{display:none}
+.exit{bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right))}
+@media(max-width:1100px){.hero .wrap{gap:36px}}
+@media(max-width:760px){
+  section{padding:64px 0}
+  .head{margin-bottom:30px}
+  .lead{font-size:16.5px}
+  .card{padding:22px}
+  .hero-card{padding:26px;border-radius:22px}
+  .quote{font-size:20px}
+  .panel{border-radius:20px}
+  input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea,.file{font-size:16px}
+  footer{padding-bottom:90px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  .alertbar{font-size:12.5px;padding:8px 14px}
+  .nav .wrap{height:64px}
+  .brand svg{width:34px;height:34px}
+  .brand b{font-size:17px}
+  .brand small{font-size:9.5px;letter-spacing:.24em}
+  .btn{padding:13px 20px}
+  .btn-sm{padding:9px 14px;font-size:13.5px}
+  .hero{padding:40px 0 48px}
+  .cta{flex-direction:column}
+  .cta .btn{width:100%}
+  .trust{gap:12px 20px;margin-top:28px}
+  .badge-code{font-size:12px;flex-wrap:wrap}
+  .exit{padding:8px 14px;font-size:13px}.exit-l{display:none}.exit-s{display:inline!important}
+  .nav-btns .btn{flex:1}
+  .nav-btns span:empty{display:none}
+  .panel{padding:22px 18px}
+  .step h3{font-size:22px}
+  .chips span{padding:8px 13px;font-size:13.5px}
+  .bar{grid-template-columns:1fr}
+  .legal{flex-direction:column}
+  .done .folio{font-size:19px;padding:10px 14px}
+}
+@media(max-width:360px){
+  .brand small{display:none}
+  .links .btn-sm{padding:8px 12px;font-size:13px}
+  .hero h1{font-size:33px}
+  h2{font-size:26px}
+}
+@media(min-width:1600px){:root{--maxw:1320px}body{font-size:17px}}
 </style>
 </head>
 <body>
@@ -248,7 +297,7 @@ footer .brand small{color:#bfa3cf}
   <button class="skip" type="button" onclick="hideIntro()">Saltar</button>
 </div>
 
-<a class="btn btn-sm exit" href="https://www.google.com/search?q=clima" title="Sale de esta página de inmediato (tecla Esc)">✕ Salida rápida</a>
+<a class="btn btn-sm exit" href="https://www.google.com/search?q=clima" title="Sale de esta página de inmediato (tecla Esc)">✕ <span class="exit-l">Salida rápida</span><span class="exit-s">Salir</span></a>
 
 <div class="alertbar">¿Estás en peligro inmediato? Llama al <strong>911</strong> (EE. UU. y México) o al número de emergencias de tu país. <strong>No pagues a quien te extorsiona.</strong></div>
 
@@ -364,7 +413,7 @@ footer .brand small{color:#bfa3cf}
             <label for="email">Correo electrónico</label>
             <input type="email" id="email" name="email" maxlength="200" required autocomplete="email" placeholder="tucorreo@ejemplo.com">
             <div class="err">Escribe un correo válido.</div>
-            <p class="hint" style="font-size:13px;color:var(--muted);margin:6px 0 0">Se registra junto con tu respuesta, como en el formulario anterior. Solo lo verá nuestro equipo.</p>
+            <p class="hint" style="font-size:13px;color:var(--muted);margin:6px 0 0">Solo lo verá nuestro equipo para darte seguimiento.</p>
           </div>
           <div class="field">
             <label for="nombre">¿Cómo te gustaría que te llamemos? <span class="hint">(Opcional)</span></label>
