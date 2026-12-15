@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de denuncias — Chicas Libres Internacional</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%23a34dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4 56 13v17c0 15-10 25-24 30C18 55 8 45 8 30V13Z' fill='url(%23g)'/%3E%3Cpath d='M20 38c8-2 14-8 17-18 2 6 6 9 11 9-6 3-10 8-12 15-4-5-9-7-16-6Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+:root{--ink:#1d1029;--plum:#2a0f3d;--pink:#ff2e88;--violet:#a34dff;--muted:#6a5c77;--line:#ecdff2;--bg:#f8f4fa;--ok:#0f9d6b;--warn:#d6336c;--grad:linear-gradient(120deg,var(--pink),var(--violet))}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14.5px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;margin:0}
+button,input,select,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn:hover{border-color:#d7c3e2}
+.btn-primary{background:var(--grad);color:#fff;border:0}
+.btn:disabled{opacity:.6;cursor:default}
+input,select,textarea{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 4px rgba(163,77,255,.15)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px}
+.brand b{font-family:"Fraunces",serif;font-size:17px;display:block;line-height:1}
+.brand small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.hidden{display:none!important}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3d1657,var(--plum) 70%);padding:20px}
+.login-card{background:#fff;border-radius:22px;padding:36px;width:100%;max-width:400px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.login-card h1{font-size:26px;margin:22px 0 6px}
+.login-card p{color:var(--muted);margin:0 0 22px}
+.login-card label{display:block;font-weight:700;font-size:13.5px;margin:14px 0 6px}
+.login-card input{width:100%}
+.login-card .btn{width:100%;justify-content:center;margin-top:22px;padding:13px}
+.msg{font-size:13.5px;margin-top:14px;color:var(--warn)}
+
+/* app */
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.top .in{max-width:1400px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.who{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13.5px}
+main{max-width:1400px;margin:auto;padding:28px 24px 60px}
+.title{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.title h2{font-size:30px}
+.title p{margin:4px 0 0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi small{color:var(--muted);font-weight:600;font-size:12.5px}
+.kpi b{display:block;font-size:30px;font-family:"Fraunces",serif;margin-top:4px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.chart h3{font-size:16px;margin-bottom:12px;font-family:inherit;font-weight:800}
+.bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 34px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.bar span:first-child{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:10px;background:#f3ebf7;border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;background:var(--grad);border-radius:99px}
+.bar b{text-align:right}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.toolbar input{flex:1;min-width:220px}
+.tablebox{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);background:#fcf9fd;position:sticky;top:0}
+td{padding:12px 14px;border-bottom:1px solid #f4edf7;vertical-align:top}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#fdf6fb}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.e-nueva{background:#ffe3f0;color:#a3134f}
+.e-en_revision{background:#fff3d6;color:#8a5a00}
+.e-atendida{background:#dcf5ea;color:#0b6b48}
+.e-cerrada{background:#eee;color:#555}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.count{color:var(--muted);font-size:13px;margin:10px 2px}
+
+/* drawer */
+#shade{position:fixed;inset:0;background:rgba(29,16,41,.45);z-index:30}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:31;overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.2);padding:26px 28px 40px}
+#drawer h2{font-size:24px}
+.dhead{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:18px}
+.x{border:0;background:#f4edf7;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;margin:0 0 22px}
+dt{color:var(--muted);font-weight:600;font-size:13px}
+dd{margin:0;word-break:break-word;white-space:pre-wrap}
+.sec{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin:22px 0 10px}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ev a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);font-size:12.5px}
+.ev img{width:100%;height:110px;object-fit:cover;display:block;background:#f6f0f9}
+.ev .file{height:110px;display:grid;place-items:center;background:#f6f0f9;font-weight:800;color:var(--muted)}
+.ev span{display:block;padding:6px 8px}
+.stars{color:#ffb21e;letter-spacing:2px}
+.manage{display:grid;gap:10px}
+.manage textarea{min-height:110px;width:100%}
+.saved{color:var(--ok);font-size:13px;margin-left:8px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#a34dff"/></linearGradient>
+<symbol id="logo" viewBox="0 0 64 64"><path d="M32 4 56 13v17c0 15-10 25-24 30C18 55 8 45 8 30V13Z" fill="url(#gl)"/><path d="M20 38c8-2 14-8 17-18 2 6 6 9 11 9-6 3-10 8-12 15-4-5-9-7-16-6Z" fill="#fff"/></symbol>
+</defs></svg>
+
+<!-- Login -->
+<section id="login" class="hidden">
+  <form class="login-card" id="login-form">
+    <div class="brand"><svg><use href="#logo"/></svg><span><b>Chicas Libres</b><small>Internacional</small></span></div>
+    <h1>Panel de denuncias</h1>
+    <p>Acceso solo para el equipo autorizado.</p>
+    <label for="l-email">Correo</label>
+    <input type="email" id="l-email" required autocomplete="username">
+    <label for="l-pass">Contraseña</label>
+    <input type="password" id="l-pass" required autocomplete="current-password">
+    <button class="btn btn-primary" id="l-btn">Entrar</button>
+    <div class="msg" id="l-msg"></div>
+  </form>
+</section>
+
+<!-- App -->
+<div id="app" class="hidden">
+  <header class="top"><div class="in">
+    <div class="brand"><svg><use href="#logo"/></svg><span><b>Chicas Libres</b><small>Panel de denuncias</small></span></div>
+    <div class="who"><span id="who"></span><button class="btn" id="logout">Salir</button></div>
+  </div></header>
+  <main>
+    <div class="title">
+      <div><h2>Respuestas</h2><p>Denuncias recibidas desde el formulario de la página.</p></div>
+      <div style="display:flex;gap:10px"><button class="btn" id="refresh">↻ Actualizar</button><button class="btn btn-primary" id="csv">⬇ Descargar CSV</button></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><small>Total de denuncias</small><b id="k-total">0</b></div>
+      <div class="kpi"><small>Nuevas sin revisar</small><b id="k-nuevas">0</b></div>
+      <div class="kpi"><small>Últimos 7 días</small><b id="k-7d">0</b></div>
+      <div class="kpi"><small>Calificación promedio</small><b id="k-cal">—</b></div>
+    </div>
+    <div class="charts">
+      <div class="chart"><h3>Tipo de situación</h3><div id="c-tipo"></div></div>
+      <div class="chart"><h3>Rango de edad</h3><div id="c-edad"></div></div>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Buscar por folio, correo, nombre, país o contacto…">
+      <select id="f-estado"><option value="">Todos los estados</option><option value="nueva">Nueva</option><option value="en_revision">En revisión</option><option value="atendida">Atendida</option><option value="cerrada">Cerrada</option></select>
+      <select id="f-tipo"><option value="">Todos los tipos</option></select>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Fecha</th><th>Folio</th><th>Correo</th><th>Nombre</th><th>Edad</th><th>País</th><th>Situación</th><th>Pruebas</th><th>Estado</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty hidden" id="empty">No hay denuncias que coincidan.</div>
+    </div>
+  </main>
+</div>
+
+<div id="shade" class="hidden"></div>
+<aside id="drawer" class="hidden" aria-label="Detalle de la denuncia"></aside>
+
+<script>
+var SUPABASE_URL='https://nifrxfjpyelovhpqdzjh.supabase.co';
+var SUPABASE_KEY='sb_publishable_Rp5a739bGf48hKXao_kBoA_RaCUeFBs';
+var sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var data=[],ESTADOS={nueva:'Nueva',en_revision:'En revisión',atendida:'Atendida',cerrada:'Cerrada'};
+var TIPOS=['Publicaron fotos íntimas sin permiso','Amenazas o sextorsión','Divulgación por WhatsApp/Telegram/Facebook','Suplantación de identidad','Acoso digital'];
+var EDADES=['Menor de 15','15-18','19-25','26-35','36-50','Mas de 50'];
+TIPOS.forEach(function(t){var o=document.createElement('option');o.value=o.textContent=t;document.getElementById('f-tipo').appendChild(o)});
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fecha(d){return new Date(d).toLocaleString('es',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function estadoChip(e){return '<span class="chip e-'+e+'">'+(ESTADOS[e]||e)+'</span>'}
+
+/* ---------- Sesión ---------- */
+async function boot(){
+  var s=(await sb.auth.getSession()).data.session;
+  if(!s){$('login').classList.remove('hidden');$('app').classList.add('hidden');return}
+  var ok=(await sb.rpc('es_admin')).data;
+  if(!ok){await sb.auth.signOut();$('l-msg').textContent='Esta cuenta no tiene permiso de administración.';$('login').classList.remove('hidden');return}
+  $('who').textContent=s.user.email;$('login').classList.add('hidden');$('app').classList.remove('hidden');load();
+}
+$('login-form').addEventListener('submit',async function(e){
+  e.preventDefault();$('l-msg').textContent='';$('l-btn').disabled=true;
+  var r=await sb.auth.signInWithPassword({email:$('l-email').value.trim(),password:$('l-pass').value});
+  $('l-btn').disabled=false;
+  if(r.error){$('l-msg').textContent='Correo o contraseña incorrectos.';return}
+  boot();
+});
+$('logout').onclick=async function(){await sb.auth.signOut();location.reload()};
+
+/* ---------- Datos ---------- */
+async function load(){
+  $('refresh').disabled=true;
+  var r=await sb.from('denuncias').select('*').order('creado_en',{ascending:false});
+  $('refresh').disabled=false;
+  if(r.error){alert('No se pudieron cargar las denuncias: '+r.error.message);return}
+  data=r.data;stats();render();
+}
+$('refresh').onclick=load;
+['q','f-estado','f-tipo'].forEach(function(id){$(id).addEventListener('input',render)});
+
+function stats(){
+  $('k-total').textContent=data.length;
+  $('k-nuevas').textContent=data.filter(function(d){return d.estado==='nueva'}).length;
+  var wk=Date.now()-7*864e5;$('k-7d').textContent=data.filter(function(d){return new Date(d.creado_en)>wk}).length;
+  var c=data.filter(function(d){return d.calificacion});$('k-cal').textContent=c.length?(c.reduce(function(a,d){return a+d.calificacion},0)/c.length).toFixed(1)+' ★':'—';
+  bars('c-tipo',TIPOS,'tipo_situacion');bars('c-edad',EDADES,'rango_edad');
+}
+function bars(el,keys,field){
+  var max=1,counts=keys.map(function(k){var n=data.filter(function(d){return d[field]===k}).length;max=Math.max(max,n);return n});
+  $(el).innerHTML=keys.map(function(k,i){return '<div class="bar"><span title="'+esc(k)+'">'+esc(k==='Mas de 50'?'Más de 50':k)+'</span><div class="track"><div class="fill" style="width:'+(counts[i]/max*100)+'%"></div></div><b>'+counts[i]+'</b></div>'}).join('');
+}
+function filtered(){
+  var q=$('q').value.trim().toLowerCase(),fe=$('f-estado').value,ft=$('f-tipo').value;
+  return data.filter(function(d){
+    if(fe&&d.estado!==fe)return false;if(ft&&d.tipo_situacion!==ft)return false;
+    if(!q)return true;return [d.folio,d.email,d.nombre,d.pais,d.contacto].join(' ').toLowerCase().indexOf(q)>-1;
+  });
+}
+function render(){
+  var list=filtered();
+  $('count').textContent=list.length+' de '+data.length+' respuestas';
+  $('empty').classList.toggle('hidden',list.length>0);
+  $('rows').innerHTML=list.map(function(d){return '<tr class="row" data-id="'+d.id+'"><td>'+fecha(d.creado_en)+'</td><td class="mono">'+esc(d.folio)+'</td><td>'+esc(d.email)+'</td><td>'+esc(d.nombre||'—')+'</td><td>'+esc(d.rango_edad||'—')+'</td><td>'+esc(d.pais||'—')+'</td><td>'+esc(d.tipo_situacion||'—')+'</td><td>'+(d.evidencias.length||'—')+'</td><td>'+estadoChip(d.estado)+'</td></tr>'}).join('');
+}
+$('rows').addEventListener('click',function(e){var tr=e.target.closest('tr.row');if(tr)open(tr.dataset.id)});
+
+/* ---------- Detalle ---------- */
+function closeDrawer(){$('drawer').classList.add('hidden');$('shade').classList.add('hidden')}
+$('shade').onclick=closeDrawer;document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
+async function open(id){
+  var d=data.find(function(x){return x.id===id});if(!d)return;
+  var stars=d.calificacion?'<span class="stars">'+'★'.repeat(d.calificacion)+'</span> ('+d.calificacion+'/5)':'—';
+  $('drawer').innerHTML='<div class="dhead"><div><div class="mono" style="color:var(--muted)">'+esc(d.folio)+'</div><h2>'+esc(d.nombre||'Sin nombre')+'</h2><div style="color:var(--muted);font-size:13px;margin-top:4px">'+fecha(d.creado_en)+' · '+estadoChip(d.estado)+'</div></div><button class="x" aria-label="Cerrar">✕</button></div>'+
+    '<dl><dt>Correo</dt><dd><a href="mailto:'+esc(d.email)+'">'+esc(d.email)+'</a></dd>'+
+    '<dt>Rango de edad</dt><dd>'+esc(d.rango_edad||'—')+'</dd><dt>País</dt><dd>'+esc(d.pais||'—')+'</dd>'+
+    '<dt>Situación</dt><dd>'+esc(d.tipo_situacion||'—')+'</dd>'+
+    '<dt>Servicios</dt><dd>'+(d.servicios.length?esc(d.servicios.join(', ')):'—')+'</dd>'+
+    '<dt>Contacto (FB/Telegram)</dt><dd>'+esc(d.contacto||'—')+'</dd>'+
+    '<dt>Calificación</dt><dd>'+stars+'</dd></dl>'+
+    '<div class="sec">Pruebas ('+d.evidencias.length+')</div><div class="ev" id="ev">'+(d.evidencias.length?'Cargando…':'<span style="color:var(--muted)">Sin archivos.</span>')+'</div>'+
+    '<div class="sec">Seguimiento</div><div class="manage"><select id="d-estado">'+Object.keys(ESTADOS).map(function(k){return '<option value="'+k+'"'+(k===d.estado?' selected':'')+'>'+ESTADOS[k]+'</option>'}).join('')+'</select>'+
+    '<textarea id="d-notas" placeholder="Notas internas del equipo…">'+esc(d.notas||'')+'</textarea>'+
+    '<div><button class="btn btn-primary" id="d-save">Guardar cambios</button><span class="saved" id="d-saved"></span></div></div>';
+  $('drawer').classList.remove('hidden');$('shade').classList.remove('hidden');
+  $('drawer').querySelector('.x').onclick=closeDrawer;
+  $('d-save').onclick=async function(){
+    this.disabled=true;var est=$('d-estado').value,no=$('d-notas').value;
+    var r=await sb.from('denuncias').update({estado:est,notas:no}).eq('id',d.id);
+    this.disabled=false;
+    if(r.error){$('d-saved').style.color='var(--warn)';$('d-saved').textContent='Error al guardar';return}
+    d.estado=est;d.notas=no;$('d-saved').style.color='';$('d-saved').textContent='Guardado ✓';stats();render();
+  };
+  if(d.evidencias.length){
+    var r=await sb.storage.from('evidencias').createSignedUrls(d.evidencias,600);
+    $('ev').innerHTML=(r.data||[]).map(function(f,i){
+      var name=d.evidencias[i].split('/').pop(),img=/\.(png|jpe?g|webp)$/i.test(name);
+      if(!f.signedUrl)return '<a><div class="file">No disponible</div><span>'+esc(name)+'</span></a>';
+      return '<a href="'+esc(f.signedUrl)+'" target="_blank" rel="noopener">'+(img?'<img src="'+esc(f.signedUrl)+'" alt="">':'<div class="file">'+esc(name.split('.').pop().toUpperCase())+'</div>')+'<span>'+esc(name)+' ↗</span></a>';
+    }).join('');
+  }
+}
+
+/* ---------- CSV ---------- */
+$('csv').onclick=function(){
+  var cols=[['creado_en','Fecha'],['folio','Folio'],['estado','Estado'],['email','Correo'],['nombre','Nombre'],['rango_edad','Rango de edad'],['pais','País'],['tipo_situacion','Situación'],['servicios','Servicios'],['contacto','Contacto'],['evidencias','Pruebas'],['calificacion','Calificación'],['notas','Notas']];
+  var rows=[cols.map(function(c){return c[1]})].concat(filtered().map(function(d){return cols.map(function(c){var v=d[c[0]];if(Array.isArray(v))v=v.join(' | ');if(c[0]==='creado_en')v=new Date(v).toLocaleString('es');return v==null?'':String(v)})}));
+  var csv='﻿'+rows.map(function(r){return r.map(function(v){v=/^[=+\-@]/.test(v)?"'"+v:v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='denuncias-chicas-libres.csv';a.click();
+};
+
+boot();
+</script>
+</body>
+</html>

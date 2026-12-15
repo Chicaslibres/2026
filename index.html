@@ -408,15 +408,17 @@ footer .brand small{color:#bfa3cf}
           </div>
           <div class="field">
             <label for="evidencias">Sube en este apartado las pruebas (chats, número, historial de llamadas, etc.)</label>
-            <input type="file" id="evidencias" multiple accept="image/png,image/jpeg,image/webp,image/heic,application/pdf,text/plain" class="file">
+            <input type="file" id="evidencias" data-group="0" multiple accept="image/png,image/jpeg,image/webp,image/heic,application/pdf,text/plain" class="file">
             <p class="hint" style="font-size:13px;color:var(--muted);margin:6px 0 0">Hasta 10 archivos (imágenes, PDF o texto). Máximo 10 MB cada uno. No incluyas fotos o videos íntimos.</p>
-            <ul id="file-list" class="file-list"></ul>
-            <div class="err" id="file-err">Revisa los archivos.</div>
+            <ul id="file-list-0" class="file-list"></ul>
+            <div class="err" id="file-err-0">Revisa los archivos.</div>
           </div>
           <div class="field">
-            <label for="enlaces_contenido">Contenido íntimo que deseas borrar de internet</label>
-            <div class="notice" style="margin-bottom:10px">Por tu seguridad, <b>no subas aquí el contenido íntimo</b>. Pega los <b>enlaces</b> donde está publicado y nosotros gestionamos la eliminación. Para bloquearlo en las principales redes sin enviar la imagen a nadie, usa <a href="https://takeitdown.ncmec.org/es/" target="_blank" rel="noopener">Take It Down</a> (menores de 18) o <a href="https://stopncii.org/?lang=es-mx" target="_blank" rel="noopener">StopNCII</a> (mayores de 18).</div>
-            <textarea id="enlaces_contenido" name="enlaces_contenido" maxlength="4000" style="min-height:90px" placeholder="https://..."></textarea>
+            <label for="evidencias2">Sube en este apartado las pruebas</label>
+            <input type="file" id="evidencias2" data-group="1" multiple accept="image/png,image/jpeg,image/webp,image/heic,application/pdf,text/plain" class="file">
+            <p class="hint" style="font-size:13px;color:var(--muted);margin:6px 0 0">Hasta 10 archivos más (imágenes, PDF o texto). Máximo 10 MB cada uno. No incluyas fotos o videos íntimos.</p>
+            <ul id="file-list-1" class="file-list"></ul>
+            <div class="err" id="file-err-1">Revisa los archivos.</div>
           </div>
           <div class="nav-btns"><button type="button" class="btn btn-ghost" data-prev>← Atrás</button><button type="button" class="btn btn-primary" data-next>Continuar →</button></div>
         </div>
@@ -555,27 +557,27 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 var SUPABASE_URL='https://nifrxfjpyelovhpqdzjh.supabase.co';
 var SUPABASE_KEY='sb_publishable_Rp5a739bGf48hKXao_kBoA_RaCUeFBs';
 var MAX_FILES=10,MAX_SIZE=10*1024*1024;
-var form=document.getElementById('form'),steps=[].slice.call(form.querySelectorAll('.step')),bars=form.querySelectorAll('.progress span'),cur=1,files=[];
+var form=document.getElementById('form'),steps=[].slice.call(form.querySelectorAll('.step')),bars=form.querySelectorAll('.progress span'),cur=1,groups=[[],[]];
 function show(n){cur=n;steps.forEach(function(s){s.classList.toggle('active',s.dataset.step==String(n))});bars.forEach(function(b,i){b.classList.toggle('on',n==='ok'||i<n)});form.closest('.panel').scrollIntoView({behavior:'smooth',block:'start'})}
 function val(id){return document.getElementById(id).value.trim()}
 function radio(n){var r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
 function mark(id,bad){var f=document.getElementById(id).closest('.field');f.classList.toggle('invalid',bad);if(bad)document.getElementById(id).focus();return !bad}
 function validate(n){
   if(n===1)return mark('email',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email')));
-  if(n===2){var bad=files.length>MAX_FILES||files.some(function(f){return f.size>MAX_SIZE});
-    document.getElementById('file-err').textContent=files.length>MAX_FILES?'Máximo 10 archivos.':'Cada archivo debe pesar 10 MB o menos.';
-    return mark('evidencias',bad)}
+  if(n===2){var ok=true;groups.forEach(function(fs,g){var bad=fs.length>MAX_FILES||fs.some(function(f){return f.size>MAX_SIZE});
+    document.getElementById('file-err-'+g).textContent=fs.length>MAX_FILES?'Máximo 10 archivos.':'Cada archivo debe pesar 10 MB o menos.';
+    ok=mark(g?'evidencias2':'evidencias',bad)&&ok});return ok}
   return true;
 }
 form.addEventListener('click',function(e){
   if(e.target.matches('[data-next]')&&validate(cur))show(cur+1);
   if(e.target.matches('[data-prev]'))show(cur-1);
-  if(e.target.matches('[data-rm]')){files.splice(+e.target.dataset.rm,1);renderFiles()}
+  if(e.target.matches('[data-rm]')){var g=+e.target.dataset.g;groups[g].splice(+e.target.dataset.rm,1);renderFiles(g)}
 });
-function renderFiles(){
-  document.getElementById('file-list').innerHTML=files.map(function(f,i){var big=f.size>MAX_SIZE;return '<li'+(big?' class="big"':'')+'><span>'+f.name.replace(/[<>&"]/g,'')+' · '+(f.size/1048576).toFixed(1)+' MB'+(big?' (muy pesado)':'')+'</span><button type="button" data-rm="'+i+'" aria-label="Quitar">✕</button></li>'}).join('');
+function renderFiles(g){
+  document.getElementById('file-list-'+g).innerHTML=groups[g].map(function(f,i){var big=f.size>MAX_SIZE;return '<li'+(big?' class="big"':'')+'><span>'+f.name.replace(/[<>&"]/g,'')+' · '+(f.size/1048576).toFixed(1)+' MB'+(big?' (muy pesado)':'')+'</span><button type="button" data-g="'+g+'" data-rm="'+i+'" aria-label="Quitar">✕</button></li>'}).join('');
 }
-document.getElementById('evidencias').addEventListener('change',function(){files=files.concat([].slice.call(this.files)).slice(0,MAX_FILES+5);this.value='';renderFiles()});
+['evidencias','evidencias2'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){var g=+this.dataset.group;groups[g]=groups[g].concat([].slice.call(this.files)).slice(0,MAX_FILES+5);this.value='';renderFiles(g)})});
 var TIPO_MAP={sextorsion:'Amenazas o sextorsión',extorsion:'Amenazas o sextorsión',grooming:'Acoso digital',ciberacoso:'Acoso digital',difamacion:'Divulgación por WhatsApp/Telegram/Facebook',suplantacion:'Suplantación de identidad',hackeo:'Suplantación de identidad'};
 function preset(t){var v=TIPO_MAP[t];if(!v)return;var r=form.querySelector('input[name="tipo_situacion"][value="'+v+'"]');if(r)r.checked=true}
 document.querySelectorAll('[data-tipo]').forEach(function(a){a.addEventListener('click',function(){preset(this.dataset.tipo);if(cur!=='ok')show(1)})});
@@ -593,19 +595,19 @@ form.addEventListener('submit',function(e){
   if(!validate(1)){show(1);return}
   if(!validate(2)){show(2);return}
   var btn=document.getElementById('submit'),err=document.getElementById('form-error');
-  err.style.display='none';btn.disabled=true;btn.textContent=files.length?'Subiendo pruebas…':'Enviando…';
+  err.style.display='none';btn.disabled=true;var files=groups[0].concat(groups[1]);btn.textContent=files.length?'Subiendo pruebas…':'Enviando…';
   var dir=uuid();
   Promise.all(files.map(function(f,i){return upload(dir,f,i)}))
   .then(function(paths){
     btn.textContent='Enviando…';
     var p={email:val('email'),nombre:val('nombre'),rango_edad:radio('rango_edad'),pais:val('pais'),tipo_situacion:radio('tipo_situacion'),
-      evidencias:paths,enlaces_contenido:val('enlaces_contenido'),
+      evidencias:paths,
       servicios:[].map.call(document.querySelectorAll('#servicios input:checked'),function(i){return i.value}),
       contacto:val('contacto'),calificacion:radio('calificacion')};
     return fetch(SUPABASE_URL+'/rest/v1/rpc/crear_denuncia',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY},body:JSON.stringify({p:p})});
   })
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(function(folio){document.getElementById('folio').textContent=folio;form.reset();files=[];renderFiles();show('ok')})
+  .then(function(folio){document.getElementById('folio').textContent=folio;form.reset();groups=[[],[]];renderFiles(0);renderFiles(1);show('ok')})
   .catch(function(){err.textContent='No pudimos enviar tu denuncia. Revisa tu conexión y que cada archivo sea imagen, PDF o texto de máximo 10 MB. Si estás en peligro, llama al 911.';err.style.display='block'})
   .finally(function(){btn.disabled=false;btn.textContent='Enviar denuncia'});
 });
