@@ -392,7 +392,7 @@ document.querySelector('.tabs').addEventListener('click',function(e){var b=e.tar
 
 /* ---------- Simulador ---------- */
 var sim=null,simOff=0,simTimer=null;
-$('s-link').value=new URL('simulador.html',location.href).href;
+$('s-link').value=new URL('class20.html',location.href).href;
 $('s-copy').onclick=function(){$('s-link').select();(navigator.clipboard?navigator.clipboard.writeText($('s-link').value):Promise.resolve(document.execCommand('copy'))).then(function(){$('s-copy').textContent='Copiado ✓';setTimeout(function(){$('s-copy').textContent='Copiar'},1500)})};
 async function simLoad(keepForm){
   try{var t0=Date.now();var j=await api('sim_estado');simOff=new Date(j.ahora).getTime()-(t0+Date.now())/2;sim=j;simRender(keepForm)}catch(e){}
