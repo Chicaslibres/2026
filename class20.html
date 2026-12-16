@@ -163,19 +163,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="sec-head"><div><span class="tag">Lo que debes hacer</span><h2>Si alguien te presiona con una cuenta regresiva</h2><p>El reloj existe para que actúes con miedo y sin pensar. No caigas.</p></div></div>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><b>No pagues</b><p>Pagar casi nunca detiene la amenaza: suelen pedir más.</p></div>
-        <div class="step"><div class="n">2</div><b>No borres nada</b><p>Guarda capturas, usuarios, enlaces, números y fechas.</p></div>
-        <div class="step"><div class="n">3</div><b>Bloquea y reporta</b><p>Reporta la cuenta en la plataforma y después bloquéala.</p></div>
-        <div class="step"><div class="n">4</div><b>Pide ayuda</b><p>Habla con un adulto de confianza y haz tu denuncia.</p></div>
-      </div>
-      <div class="cta"><a class="btn btn-primary" href="index.html#denuncia">Hacer una denuncia →</a><a class="btn btn-ghost" href="index.html#recursos">Ver recursos de ayuda</a></div>
-    </div>
-  </section>
-
   <section id="aliados-sec" class="hidden">
     <div class="wrap">
       <div class="sec-head"><div><span class="tag">Te pueden ayudar</span><h2>Organizaciones aliadas</h2></div></div>
@@ -183,17 +170,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
     </div>
   </section>
 
-  <footer><div class="wrap">Simulador educativo de Chicas Libres Internacional · Código de trabajo: ABR35939512<br>Si estás en peligro, llama al 911 o al número de emergencias de tu país.</div></footer>
 </main>
 
 <div id="lb" class="hidden" role="dialog" aria-modal="true" aria-label="Vista previa"><button class="close" aria-label="Cerrar">✕</button><div class="cap" id="lb-cap"></div><div class="box" id="lb-box"></div></div>
 
-<div id="final" class="hidden"><div class="card">
-  <span class="tag">Fin de la simulación</span>
-  <h2>Se acabó el tiempo… y no pasó nada.</h2>
-  <p>Así funciona la presión: un reloj para que pagues o envíes más sin pensar. En la vida real, <b>no pagues, guarda la evidencia y denuncia</b>.</p>
-  <div class="cta" style="justify-content:center"><a class="btn btn-primary" href="index.html#denuncia">Cómo denunciar</a><button class="btn btn-ghost" id="final-x">Cerrar</button></div>
-</div></div>
 
 <script>
 var SUPABASE_URL='https://nifrxfjpyelovhpqdzjh.supabase.co';
@@ -233,8 +213,6 @@ function tick(){
   else if(running){setStatus('run','En curso');$('tlabel').textContent='Tiempo restante'}
   else if(c.restante_pausa!=null){setStatus('pause','En pausa');$('tlabel').textContent='En pausa'}
   else{setStatus('','En espera');$('tlabel').textContent='Esperando a la clase'}
-  if(c.fin!==lastFin){lastFin=c.fin;finalShown=false;$('final').classList.add('hidden')}
-  if(ended&&!finalShown){finalShown=true;$('final').classList.remove('hidden')}
 }
 function render(){
   var c=state.config;
@@ -270,8 +248,7 @@ $('files').addEventListener('click',function(e){
 function closeLb(){$('lb').classList.add('hidden');$('lb-box').innerHTML=''}
 $('lb').querySelector('.close').onclick=closeLb;
 $('lb').addEventListener('click',function(e){if(e.target.id==='lb')closeLb()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLb();$('final').classList.add('hidden')}});
-$('final-x').onclick=function(){$('final').classList.add('hidden')};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
 
 poll();setInterval(poll,3000);setInterval(tick,250);
 </script>
