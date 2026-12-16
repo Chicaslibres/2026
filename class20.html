@@ -68,9 +68,8 @@ section{padding:46px 0;border-top:1px solid var(--line)}
 .file .pdf{font-weight:800;font-size:26px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:6px}
 .file .pdf svg{width:42px;height:42px}
 .file .name{display:block;padding:10px 12px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wm{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden}
-.wm span{transform:rotate(-24deg);font-weight:800;letter-spacing:.2em;font-size:15px;color:rgba(255,255,255,.92);background:rgba(20,6,31,.62);border:2px solid #ffd23f;padding:6px 14px;border-radius:8px;white-space:nowrap;text-transform:uppercase}
-.wm::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-24deg,transparent 0 46px,rgba(255,210,63,.13) 46px 48px)}
+.wm{position:absolute;right:6px;bottom:6px;pointer-events:none}
+.wm span{display:inline-block;font-weight:600;font-size:9.5px;letter-spacing:.04em;color:rgba(255,255,255,.75);background:rgba(0,0,0,.28);padding:1px 6px;border-radius:4px}
 .empty{color:var(--muted);border:1px dashed var(--line);border-radius:16px;padding:26px;text-align:center}
 
 /* Lightbox */
@@ -78,7 +77,7 @@ section{padding:46px 0;border-top:1px solid var(--line)}
 #lb .box{position:relative;max-width:min(1000px,100%);max-height:100%;width:100%;flex:1;display:grid;place-items:center}
 #lb img{max-width:100%;max-height:calc(100vh - 120px);border-radius:12px}
 #lb iframe{width:100%;height:calc(100vh - 120px);border:0;border-radius:12px;background:#fff}
-#lb .wm span{font-size:clamp(18px,4vw,34px)}
+#lb .frame{position:relative;display:inline-block;max-width:100%}#lb .frame img{display:block}#lb .frame.pdf{display:block;width:100%}#lb .wm{right:10px;bottom:10px}#lb .wm span{font-size:11px}
 #lb .close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#14061f;font-size:18px;cursor:pointer}
 #lb .cap{color:var(--soft);font-size:13.5px;margin-bottom:10px}
 
@@ -122,7 +121,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
   .files{grid-template-columns:1fr 1fr;gap:10px}
   .allies{grid-template-columns:1fr 1fr;gap:10px}
   .cta .btn{width:100%}
-  .wm span{font-size:11px;padding:4px 9px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -249,7 +247,7 @@ function render(){
   if(fk!==filesKey){filesKey=fk;
     $('files').innerHTML=state.archivos.length?state.archivos.map(function(f,i){
       var url=FILES_URL+f.path,isPdf=f.tipo==='application/pdf';
-      return '<button class="file" data-i="'+i+'"><div class="thumb">'+(isPdf?'<div class="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF</div>':'<img src="'+esc(url)+'" alt="" loading="lazy">')+'<div class="wm"><span>Ejemplo · Simulador</span></div></div><span class="name">'+esc(f.nombre)+'</span></button>';
+      return '<button class="file" data-i="'+i+'"><div class="thumb">'+(isPdf?'<div class="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF</div>':'<img src="'+esc(url)+'" alt="" loading="lazy">')+'<div class="wm"><span>class20</span></div></div><span class="name">'+esc(f.nombre)+'</span></button>';
     }).join(''):'<div class="empty">Aún no hay archivos de ejemplo.</div>';
   }
   var ak=JSON.stringify(state.aliados);
@@ -265,7 +263,8 @@ function render(){
 $('files').addEventListener('click',function(e){
   var b=e.target.closest('.file');if(!b)return;var f=state.archivos[+b.dataset.i],url=FILES_URL+f.path;
   $('lb-cap').textContent=f.nombre+' · Archivo de ejemplo del simulador';
-  $('lb-box').innerHTML=(f.tipo==='application/pdf'?'<iframe src="'+esc(url)+'#toolbar=0" title="Vista previa"></iframe>':'<img src="'+esc(url)+'" alt="">')+'<div class="wm"><span>Ejemplo · Simulador</span></div>';
+  var pdf=f.tipo==='application/pdf';
+  $('lb-box').innerHTML='<div class="frame'+(pdf?' pdf':'')+'">'+(pdf?'<iframe src="'+esc(url)+'#toolbar=0" title="Vista previa"></iframe>':'<img src="'+esc(url)+'" alt="">')+'<div class="wm"><span>class20</span></div></div>';
   $('lb').classList.remove('hidden');
 });
 function closeLb(){$('lb').classList.add('hidden');$('lb-box').innerHTML=''}
