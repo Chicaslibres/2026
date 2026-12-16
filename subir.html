@@ -81,7 +81,7 @@ $('file').addEventListener('change',async function(){
       setRow(row,'err','Error al subir');
     }
   }
-  $('big-t').textContent='Subir archivos';$('big').disabled=false;
+  $('big-t').textContent='Subir fotos';$('big').disabled=false;
 });
 function put(url,f,tipo,row){return new Promise(function(res,rej){
   var x=new XMLHttpRequest();x.open('PUT',url);x.setRequestHeader('Content-Type',tipo);x.setRequestHeader('x-upsert','false');
