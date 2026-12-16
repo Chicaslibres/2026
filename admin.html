@@ -128,6 +128,39 @@ html{-webkit-text-size-adjust:100%}
   .login-card{padding:26px 22px}
   .brand small{letter-spacing:.18em}
 }
+
+/* ---------- Pestañas / simulador ---------- */
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;width:max-content;max-width:100%;margin-bottom:22px;overflow-x:auto}
+.tabs button{border:0;background:none;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;color:var(--muted);white-space:nowrap}
+.tabs button.on{background:var(--plum);color:#fff}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.box h3{font-family:inherit;font-weight:800;font-size:16px;margin-bottom:12px}
+.box label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+.box input[type=text],.box input[type=number],.box input[type=url],.box textarea{width:100%}
+.big-time{font-family:ui-monospace,Menlo,monospace;font-size:clamp(44px,8vw,72px);font-weight:800;text-align:center;line-height:1;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.sim-state{text-align:center;color:var(--muted);font-weight:700;font-size:13px;margin-bottom:16px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ctrls .btn{flex:1 1 120px;justify-content:center}
+.linkbox{display:flex;gap:8px;margin-top:8px}
+.linkbox input{flex:1;min-width:0;font-size:13px}
+.list{display:grid;gap:8px;margin-top:12px}
+.li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.li img,.li .ph{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#f6f0f9;flex:0 0 44px;display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--muted)}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .tx small{color:var(--muted);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li button{border:0;background:#f4edf7;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:700;font-size:12.5px}
+.li button.del{color:var(--warn)}
+.row2{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.switch{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:12px}
+.switch input{width:20px;height:20px;accent-color:var(--pink)}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.simgrid>div{min-width:0;grid-template-columns:minmax(0,1fr)}
+.box{min-width:0}
+#s-files{width:100%;max-width:100%}
+@media(max-width:900px){.simgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.row2{grid-template-columns:1fr}.li{flex-wrap:wrap}.li .tx{flex:1 1 calc(100% - 60px)}.li>button,.li>a.btn{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -157,6 +190,8 @@ html{-webkit-text-size-adjust:100%}
     <div class="who"><button class="btn" id="logout">Salir</button></div>
   </div></header>
   <main>
+    <div class="tabs" role="tablist"><button class="on" data-tab="den">Denuncias</button><button data-tab="sim">Simulador</button></div>
+    <div id="tab-den">
     <div class="title">
       <div><h2>Respuestas</h2><p>Denuncias recibidas desde el formulario de la página.</p></div>
       <div style="display:flex;gap:10px"><button class="btn" id="refresh">↻ Actualizar</button><button class="btn btn-primary" id="csv">⬇ Descargar CSV</button></div>
@@ -183,6 +218,58 @@ html{-webkit-text-size-adjust:100%}
         <tbody id="rows"></tbody>
       </table>
       <div class="empty hidden" id="empty">No hay denuncias que coincidan.</div>
+    </div>
+    </div>
+    <div id="tab-sim" class="hidden">
+      <div class="title"><div><h2>Simulador</h2><p>Controla la cuenta regresiva que ven tus alumnos en tiempo real.</p></div></div>
+      <div class="simgrid">
+        <div style="display:grid;gap:16px">
+          <div class="box">
+            <h3>Reloj de la clase</h3>
+            <div class="big-time" id="s-time">60:00</div>
+            <div class="sim-state" id="s-state">—</div>
+            <div class="ctrls">
+              <button class="btn btn-primary" id="s-start">▶ Iniciar</button>
+              <button class="btn" id="s-pause">❚❚ Pausar</button>
+              <button class="btn" id="s-resume">▶ Reanudar</button>
+              <button class="btn" id="s-reset">↺ Reiniciar</button>
+            </div>
+            <label for="s-min">Duración (minutos)</label>
+            <input type="number" id="s-min" min="1" max="1440" value="60">
+            <p class="note">"Iniciar" arranca desde la duración indicada. "Reiniciar" detiene el reloj y lo deja en espera.</p>
+            <label>Enlace para tus alumnos</label>
+            <div class="linkbox"><input type="text" id="s-link" readonly><button class="btn" id="s-copy">Copiar</button></div>
+          </div>
+          <div class="box">
+            <h3>Textos</h3>
+            <label for="s-titulo">Título</label>
+            <input type="text" id="s-titulo" maxlength="160">
+            <label for="s-desc">Descripción (debajo del título)</label>
+            <textarea id="s-desc" maxlength="1000" rows="4"></textarea>
+            <label class="switch"><input type="checkbox" id="s-visible"> Simulador visible para los alumnos</label>
+            <p class="note">La franja "SIMULADOR EDUCATIVO · Esto no es real" y la marca "Ejemplo" sobre los archivos siempre se muestran.</p>
+            <div style="margin-top:14px"><button class="btn btn-primary" id="s-save">Guardar textos</button><span class="saved" id="s-saved"></span></div>
+          </div>
+        </div>
+        <div style="display:grid;gap:16px">
+          <div class="box">
+            <h3>Archivos de ejemplo</h3>
+            <input type="file" id="s-files" multiple accept="image/png,image/jpeg,image/webp,image/gif,application/pdf">
+            <p class="note">Imágenes o PDF de hasta 10 MB. Se mostrarán con la marca "Ejemplo · Simulador".</p>
+            <div class="list" id="s-flist"></div>
+          </div>
+          <div class="box">
+            <h3>Organizaciones aliadas</h3>
+            <div class="row2">
+              <div><label for="a-nombre">Nombre</label><input type="text" id="a-nombre" maxlength="120" placeholder="Ej. Take It Down"></div>
+              <div><label for="a-url">Enlace</label><input type="url" id="a-url" maxlength="500" placeholder="https://..."></div>
+              <button class="btn btn-primary" id="a-add">Agregar</button>
+            </div>
+            <p class="note">El logotipo se toma automáticamente del sitio web.</p>
+            <div class="list" id="a-list"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 </div>
@@ -295,6 +382,65 @@ async function open(id){
     }).join('');
   }
 }
+
+/* ---------- Pestañas ---------- */
+document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-tab]');if(!b)return;
+  this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+  $('tab-den').classList.toggle('hidden',b.dataset.tab!=='den');$('tab-sim').classList.toggle('hidden',b.dataset.tab!=='sim');
+  if(b.dataset.tab==='sim')simLoad();
+});
+
+/* ---------- Simulador ---------- */
+var sim=null,simOff=0,simTimer=null;
+$('s-link').value=new URL('simulador.html',location.href).href;
+$('s-copy').onclick=function(){$('s-link').select();(navigator.clipboard?navigator.clipboard.writeText($('s-link').value):Promise.resolve(document.execCommand('copy'))).then(function(){$('s-copy').textContent='Copiado ✓';setTimeout(function(){$('s-copy').textContent='Copiar'},1500)})};
+async function simLoad(keepForm){
+  try{var t0=Date.now();var j=await api('sim_estado');simOff=new Date(j.ahora).getTime()-(t0+Date.now())/2;sim=j;simRender(keepForm)}catch(e){}
+  if(!simTimer)simTimer=setInterval(simTick,250);
+}
+function simRem(){var c=sim.config;if(c.fin)return Math.max(0,(new Date(c.fin).getTime()-(Date.now()+simOff))/1000);if(c.restante_pausa!=null)return c.restante_pausa;return c.duracion_seg}
+function simFmt(s){s=Math.ceil(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;function p(n){return(n<10?'0':'')+n}return sim.config.duracion_seg>3600&&h>0?h+':'+p(m)+':'+p(x):p(Math.floor(s/60))+':'+p(x)}
+function simTick(){
+  if(!sim||$('tab-sim').classList.contains('hidden'))return;
+  var c=sim.config,r=simRem();$('s-time').textContent=simFmt(r);
+  var st=c.fin?(r>0?'● En curso':'Tiempo terminado'):(c.restante_pausa!=null?'En pausa':'En espera');
+  $('s-state').textContent=st;
+  $('s-pause').disabled=!(c.fin&&r>0);$('s-resume').disabled=c.restante_pausa==null;
+}
+function simRender(keepForm){
+  var c=sim.config;
+  if(!keepForm){$('s-titulo').value=c.titulo;$('s-desc').value=c.descripcion;$('s-visible').checked=c.visible;$('s-min').value=Math.round(c.duracion_seg/60)}
+  var FU=SUPABASE_URL+'/storage/v1/object/public/simulador/';
+  $('s-flist').innerHTML=sim.archivos.length?sim.archivos.map(function(f){var pdf=f.tipo==='application/pdf';
+    return '<div class="li">'+(pdf?'<div class="ph">PDF</div>':'<img src="'+esc(FU+f.path)+'" alt="">')+'<div class="tx"><b>'+esc(f.nombre)+'</b><small>'+(pdf?'Documento PDF':'Imagen')+'</small></div><a class="btn" style="padding:6px 10px;font-size:12.5px" href="'+esc(FU+f.path)+'" target="_blank" rel="noopener">Ver</a><button class="del" data-fdel="'+f.id+'">Quitar</button></div>'}).join(''):'<p class="note">Aún no hay archivos.</p>';
+  $('a-list').innerHTML=sim.aliados.length?sim.aliados.map(function(a){var host='';try{host=new URL(a.url).hostname.replace(/^www\./,'')}catch(e){}
+    return '<div class="li"><img src="https://www.google.com/s2/favicons?sz=128&domain='+encodeURIComponent(host)+'" alt="" onerror="this.style.visibility=\'hidden\'"><div class="tx"><b>'+esc(a.nombre)+'</b><small>'+esc(a.url)+'</small></div><button data-avis="'+a.id+'" data-v="'+(a.visible?0:1)+'">'+(a.visible?'Ocultar':'Mostrar')+'</button><button class="del" data-adel="'+a.id+'">Quitar</button></div>'}).join(''):'<p class="note">Aún no hay organizaciones.</p>';
+  simTick();
+}
+async function simAct(btn,accion,extra){if(btn)btn.disabled=true;try{await api(accion,extra);await simLoad(true)}catch(e){if(e.message!=='auth')alert('No se pudo completar la acción.')}if(btn)btn.disabled=false;simTick()}
+$('s-start').onclick=function(){if(sim&&sim.config.fin&&simRem()>0&&!confirm('El reloj ya está corriendo. ¿Empezar de nuevo desde el inicio?'))return;simAct(this,'sim_iniciar',{minutos:+$('s-min').value})};
+$('s-pause').onclick=function(){simAct(this,'sim_pausar')};
+$('s-resume').onclick=function(){simAct(this,'sim_reanudar')};
+$('s-reset').onclick=function(){simAct(this,'sim_reiniciar',{minutos:+$('s-min').value})};
+$('s-save').onclick=async function(){var b=this;b.disabled=true;$('s-saved').textContent='';
+  try{await api('sim_config',{titulo:$('s-titulo').value,descripcion:$('s-desc').value,visible:$('s-visible').checked});await simLoad();$('s-saved').style.color='';$('s-saved').textContent='Guardado ✓'}
+  catch(e){if(e.message!=='auth'){$('s-saved').style.color='var(--warn)';$('s-saved').textContent='Error al guardar'}}b.disabled=false};
+$('s-files').addEventListener('change',async function(){
+  var fs=[].slice.call(this.files),inp=this;inp.disabled=true;
+  for(var i=0;i<fs.length;i++){var f=fs[i];
+    if(f.size>10*1024*1024){alert(f.name+': pesa más de 10 MB.');continue}
+    try{var u=await api('archivo_url_subida',{tipo:f.type});
+      var r=await fetch(u.signedUrl,{method:'PUT',headers:{'Content-Type':f.type},body:f});if(!r.ok)throw 0;
+      await api('archivo_registrar',{path:u.path,tipo:f.type,nombre:f.name})}
+    catch(e){if(e&&e.message==='auth')break;alert('No se pudo subir '+f.name+'. Usa imágenes (PNG, JPG, WEBP, GIF) o PDF.')}}
+  inp.value='';inp.disabled=false;simLoad(true);
+});
+$('s-flist').addEventListener('click',function(e){var b=e.target.closest('[data-fdel]');if(b&&confirm('¿Quitar este archivo del simulador?'))simAct(b,'archivo_borrar',{id:b.dataset.fdel})});
+$('a-add').onclick=function(){var u=$('a-url').value.trim();if(!u){$('a-url').focus();return}
+  var b=this;b.disabled=true;api('aliado_agregar',{nombre:$('a-nombre').value,url:u}).then(function(){$('a-nombre').value='';$('a-url').value='';return simLoad(true)}).catch(function(e){if(e.message!=='auth')alert('Revisa el enlace (ej. https://takeitdown.ncmec.org).')}).finally(function(){b.disabled=false})};
+$('a-list').addEventListener('click',function(e){var v=e.target.closest('[data-avis]'),d=e.target.closest('[data-adel]');
+  if(v)simAct(v,'aliado_visible',{id:v.dataset.avis,visible:v.dataset.v==='1'});
+  if(d&&confirm('¿Quitar esta organización?'))simAct(d,'aliado_borrar',{id:d.dataset.adel})});
 
 /* ---------- CSV ---------- */
 $('csv').onclick=function(){

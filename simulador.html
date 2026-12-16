@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Simulador educativo — Chicas Libres Internacional</title>
+<meta name="theme-color" content="#14061f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%23a34dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4 56 13v17c0 15-10 25-24 30C18 55 8 45 8 30V13Z' fill='url(%23g)'/%3E%3Cpath d='M20 38c8-2 14-8 17-18 2 6 6 9 11 9-6 3-10 8-12 15-4-5-9-7-16-6Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14061f;--bg2:#1f0b2f;--ink:#fff;--soft:#d9c3e4;--muted:#a98fba;--pink:#ff2e88;--violet:#a34dff;--red:#ff4d5e;--ok:#2fd39a;--line:rgba(255,255,255,.1);--grad:linear-gradient(120deg,var(--pink),var(--violet))}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#3a1257 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);line-height:1.6;min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+.hidden{display:none!important}
+
+/* Franja fija: no editable desde el panel */
+.sim-banner{position:sticky;top:0;z-index:95;background:repeating-linear-gradient(-45deg,#ffd23f 0 18px,#ffbf00 18px 36px);color:#1b0b00;text-align:center;font-weight:800;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;padding-top:max(9px,env(safe-area-inset-top));box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.sim-banner span{background:#1b0b00;color:#ffd23f;border-radius:6px;padding:2px 8px;margin:0 6px;white-space:nowrap}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:36px;height:36px}
+.brand b{font-family:"Fraunces",serif;font-size:17px;display:block;line-height:1}
+.brand small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--soft)}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.status.run i{background:var(--red);box-shadow:0 0 0 0 rgba(255,77,94,.7);animation:pulse 1.4s infinite}
+.status.pause i{background:#ffbf00}
+.status.end i{background:var(--ok)}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,77,94,0)}100%{box-shadow:0 0 0 0 rgba(255,77,94,0)}}
+
+/* Hero / reloj */
+.hero{text-align:center;padding:28px 0 46px}
+.hero h1{font-size:clamp(28px,5vw,52px);max-width:900px;margin:0 auto}
+.sim-note{display:inline-block;margin:16px auto 0;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.45);color:#ffe18a;border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px}
+.desc{color:var(--soft);max-width:680px;margin:14px auto 0;font-size:16.5px;white-space:pre-line}
+.clock{position:relative;width:min(440px,84vw);aspect-ratio:1;margin:38px auto 0}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock .track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10}
+.clock .arc{fill:none;stroke:url(#ga);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.clock.urgent .arc{stroke:var(--red)}
+.time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:clamp(52px,15vw,104px);letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums}
+.clock.urgent .time b{color:var(--red);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+.time small{margin-top:10px;color:var(--muted);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase}
+.watermark-clock{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);font-size:11px;font-weight:800;letter-spacing:.24em;color:#ffd23f;opacity:.85;text-transform:uppercase;white-space:nowrap}
+
+/* Secciones */
+section{padding:46px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{font-size:clamp(22px,3vw,30px)}
+.sec-head p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffd23f}
+
+/* Vista previa de archivos */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.file{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0}
+.file .thumb{position:relative;aspect-ratio:4/3;background:#2a1240;display:grid;place-items:center;overflow:hidden}
+.file img{width:100%;height:100%;object-fit:cover;display:block}
+.file .pdf{font-weight:800;font-size:26px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:6px}
+.file .pdf svg{width:42px;height:42px}
+.file .name{display:block;padding:10px 12px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.wm span{transform:rotate(-24deg);font-weight:800;letter-spacing:.2em;font-size:15px;color:rgba(255,255,255,.92);background:rgba(20,6,31,.62);border:2px solid #ffd23f;padding:6px 14px;border-radius:8px;white-space:nowrap;text-transform:uppercase}
+.wm::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-24deg,transparent 0 46px,rgba(255,210,63,.13) 46px 48px)}
+.empty{color:var(--muted);border:1px dashed var(--line);border-radius:16px;padding:26px;text-align:center}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:80;background:rgba(10,3,16,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 16px 20px}
+#lb .box{position:relative;max-width:min(1000px,100%);max-height:100%;width:100%;flex:1;display:grid;place-items:center}
+#lb img{max-width:100%;max-height:calc(100vh - 120px);border-radius:12px}
+#lb iframe{width:100%;height:calc(100vh - 120px);border:0;border-radius:12px;background:#fff}
+#lb .wm span{font-size:clamp(18px,4vw,34px)}
+#lb .close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#14061f;font-size:18px;cursor:pointer}
+#lb .cap{color:var(--soft);font-size:13.5px;margin-bottom:10px}
+
+/* Final */
+#final{position:fixed;inset:0;z-index:70;background:rgba(20,6,31,.94);display:grid;place-items:center;padding:24px}
+#final .card{max-width:560px;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:32px;text-align:center}
+#final h2{font-size:28px;margin:10px 0}
+#final p{color:var(--soft)}
+
+/* Qué hacer */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step b{display:block;font-size:16px;margin:8px 0 4px}
+.step p{margin:0;color:var(--soft);font-size:14px}
+.step .n{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-weight:800}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn-primary{background:var(--grad);color:#fff}
+.btn-ghost{border:1.5px solid var(--line);color:#fff;background:transparent}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+
+/* Aliados */
+.allies{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.ally{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;background:#fff;color:#1d1029;border-radius:16px;padding:22px 14px;text-align:center;transition:transform .2s}
+.ally:hover{transform:translateY(-3px)}
+.ally .logo{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:#f6f0f9}
+.ally .logo img{width:100%;height:100%;object-fit:contain}
+.ally .logo span{font-family:"Fraunces",serif;font-size:28px;color:#3d1657}
+.ally b{font-size:14px;line-height:1.3;word-break:break-word}
+.ally small{color:#6a5c77;font-size:12px;word-break:break-all}
+
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
+#off{min-height:70vh;display:grid;place-items:center;text-align:center;color:var(--soft)}
+
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .sim-banner{font-size:11.5px;letter-spacing:.03em}
+  .brand small{display:none}
+  .status{font-size:12px;padding:5px 11px}
+  .steps{grid-template-columns:1fr}
+  .files{grid-template-columns:1fr 1fr;gap:10px}
+  .allies{grid-template-columns:1fr 1fr;gap:10px}
+  .cta .btn{width:100%}
+  .wm span{font-size:11px;padding:4px 9px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#a34dff"/></linearGradient>
+<linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#a34dff"/></linearGradient>
+<symbol id="logo" viewBox="0 0 64 64"><path d="M32 4 56 13v17c0 15-10 25-24 30C18 55 8 45 8 30V13Z" fill="url(#gl)"/><path d="M20 38c8-2 14-8 17-18 2 6 6 9 11 9-6 3-10 8-12 15-4-5-9-7-16-6Z" fill="#fff"/></symbol>
+</defs></svg>
+
+<div class="sim-banner" role="note">⚠ Simulador educativo <span>Esto no es real</span> Clase de ciberseguridad · Chicas Libres Internacional</div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Chicas Libres</b><small>Internacional</small></span></a>
+    <span class="status" id="status"><i></i><span>Conectando…</span></span>
+  </header>
+</div>
+
+<div id="off" class="hidden"><div><h2>El simulador no está disponible</h2><p>Vuelve a intentarlo cuando inicie la clase.</p></div></div>
+
+<main id="main" class="hidden">
+  <div class="wrap hero">
+    <h1 id="titulo">Tiempo antes de publicar toda la información</h1>
+    <div class="sim-note">⚠ Esto es un simulador: así es como los extorsionadores presionan a sus víctimas.</div>
+    <p class="desc" id="desc"></p>
+    <div class="clock" id="clock">
+      <svg viewBox="0 0 220 220" aria-hidden="true"><circle class="track" cx="110" cy="110" r="100"/><circle class="arc" id="arc" cx="110" cy="110" r="100" stroke-dasharray="628.32" stroke-dashoffset="0"/></svg>
+      <div class="time"><b id="t" aria-live="off">60:00</b><small id="tlabel">En espera</small></div>
+      <div class="watermark-clock">Simulación</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div><span class="tag">Ejemplos de la simulación</span><h2>Vista previa de los archivos</h2><p>Archivos de ejemplo usados en clase. No pertenecen a ninguna persona real.</p></div></div>
+      <div class="files" id="files"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div><span class="tag">Lo que debes hacer</span><h2>Si alguien te presiona con una cuenta regresiva</h2><p>El reloj existe para que actúes con miedo y sin pensar. No caigas.</p></div></div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><b>No pagues</b><p>Pagar casi nunca detiene la amenaza: suelen pedir más.</p></div>
+        <div class="step"><div class="n">2</div><b>No borres nada</b><p>Guarda capturas, usuarios, enlaces, números y fechas.</p></div>
+        <div class="step"><div class="n">3</div><b>Bloquea y reporta</b><p>Reporta la cuenta en la plataforma y después bloquéala.</p></div>
+        <div class="step"><div class="n">4</div><b>Pide ayuda</b><p>Habla con un adulto de confianza y haz tu denuncia.</p></div>
+      </div>
+      <div class="cta"><a class="btn btn-primary" href="index.html#denuncia">Hacer una denuncia →</a><a class="btn btn-ghost" href="index.html#recursos">Ver recursos de ayuda</a></div>
+    </div>
+  </section>
+
+  <section id="aliados-sec" class="hidden">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="tag">Te pueden ayudar</span><h2>Organizaciones aliadas</h2></div></div>
+      <div class="allies" id="allies"></div>
+    </div>
+  </section>
+
+  <footer><div class="wrap">Simulador educativo de Chicas Libres Internacional · Código de trabajo: ABR35939512<br>Si estás en peligro, llama al 911 o al número de emergencias de tu país.</div></footer>
+</main>
+
+<div id="lb" class="hidden" role="dialog" aria-modal="true" aria-label="Vista previa"><button class="close" aria-label="Cerrar">✕</button><div class="cap" id="lb-cap"></div><div class="box" id="lb-box"></div></div>
+
+<div id="final" class="hidden"><div class="card">
+  <span class="tag">Fin de la simulación</span>
+  <h2>Se acabó el tiempo… y no pasó nada.</h2>
+  <p>Así funciona la presión: un reloj para que pagues o envíes más sin pensar. En la vida real, <b>no pagues, guarda la evidencia y denuncia</b>.</p>
+  <div class="cta" style="justify-content:center"><a class="btn btn-primary" href="index.html#denuncia">Cómo denunciar</a><button class="btn btn-ghost" id="final-x">Cerrar</button></div>
+</div></div>
+
+<script>
+var SUPABASE_URL='https://nifrxfjpyelovhpqdzjh.supabase.co';
+var SUPABASE_KEY='sb_publishable_Rp5a739bGf48hKXao_kBoA_RaCUeFBs';
+var FILES_URL=SUPABASE_URL+'/storage/v1/object/public/simulador/';
+var state=null,offset=0,lastFin=null,finalShown=false,filesKey='',alliesKey='';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+async function poll(){
+  try{
+    var t0=Date.now();
+    var r=await fetch(SUPABASE_URL+'/rest/v1/rpc/estado_simulador',{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}',cache:'no-store'});
+    if(!r.ok)throw 0;
+    var j=await r.json(),t1=Date.now();
+    offset=new Date(j.ahora).getTime()-(t0+t1)/2;
+    state=j;render();
+  }catch(e){setStatus('','Sin conexión… reintentando')}
+}
+function setStatus(cls,txt){var s=$('status');s.className='status '+cls;s.lastElementChild.textContent=txt}
+function remaining(){
+  var c=state.config;
+  if(c.fin)return Math.max(0,(new Date(c.fin).getTime()-(Date.now()+offset))/1000);
+  if(c.restante_pausa!=null)return c.restante_pausa;
+  return c.duracion_seg;
+}
+function fmt(s){s=Math.ceil(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;function p(n){return(n<10?'0':'')+n}
+  return state.config.duracion_seg>3600&&h>0?h+':'+p(m)+':'+p(x):p(Math.floor(s/60))+':'+p(x)}
+function tick(){
+  if(!state)return;
+  var c=state.config,rem=remaining(),dur=c.duracion_seg||3600;
+  $('t').textContent=fmt(rem);
+  $('arc').setAttribute('stroke-dashoffset',(628.32*(1-rem/dur)).toFixed(2));
+  var running=!!c.fin&&rem>0,ended=!!c.fin&&rem<=0;
+  $('clock').classList.toggle('urgent',running&&rem<=60);
+  if(ended){setStatus('end','Tiempo terminado');$('tlabel').textContent='Simulación terminada'}
+  else if(running){setStatus('run','En curso');$('tlabel').textContent='Tiempo restante'}
+  else if(c.restante_pausa!=null){setStatus('pause','En pausa');$('tlabel').textContent='En pausa'}
+  else{setStatus('','En espera');$('tlabel').textContent='Esperando a la clase'}
+  if(c.fin!==lastFin){lastFin=c.fin;finalShown=false;$('final').classList.add('hidden')}
+  if(ended&&!finalShown){finalShown=true;$('final').classList.remove('hidden')}
+}
+function render(){
+  var c=state.config;
+  $('off').classList.toggle('hidden',c.visible);$('main').classList.toggle('hidden',!c.visible);
+  if(!c.visible){$('status').classList.add('hidden');return}
+  $('status').classList.remove('hidden');
+  $('titulo').textContent=c.titulo;document.title=c.titulo+' — Simulador educativo';
+  $('desc').textContent=c.descripcion||'';
+  var fk=JSON.stringify(state.archivos);
+  if(fk!==filesKey){filesKey=fk;
+    $('files').innerHTML=state.archivos.length?state.archivos.map(function(f,i){
+      var url=FILES_URL+f.path,isPdf=f.tipo==='application/pdf';
+      return '<button class="file" data-i="'+i+'"><div class="thumb">'+(isPdf?'<div class="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF</div>':'<img src="'+esc(url)+'" alt="" loading="lazy">')+'<div class="wm"><span>Ejemplo · Simulador</span></div></div><span class="name">'+esc(f.nombre)+'</span></button>';
+    }).join(''):'<div class="empty">Aún no hay archivos de ejemplo.</div>';
+  }
+  var ak=JSON.stringify(state.aliados);
+  if(ak!==alliesKey){alliesKey=ak;
+    $('aliados-sec').classList.toggle('hidden',!state.aliados.length);
+    $('allies').innerHTML=state.aliados.map(function(a){
+      var host='';try{host=new URL(a.url).hostname.replace(/^www\./,'')}catch(e){}
+      return '<a class="ally" href="'+esc(a.url)+'" target="_blank" rel="noopener"><div class="logo"><img src="https://www.google.com/s2/favicons?sz=128&domain='+encodeURIComponent(host)+'" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{textContent:'+esc(JSON.stringify((a.nombre||'?').charAt(0).toUpperCase()))+'}))"></div><b>'+esc(a.nombre)+'</b><small>'+esc(host)+'</small></a>';
+    }).join('');
+  }
+  tick();
+}
+$('files').addEventListener('click',function(e){
+  var b=e.target.closest('.file');if(!b)return;var f=state.archivos[+b.dataset.i],url=FILES_URL+f.path;
+  $('lb-cap').textContent=f.nombre+' · Archivo de ejemplo del simulador';
+  $('lb-box').innerHTML=(f.tipo==='application/pdf'?'<iframe src="'+esc(url)+'#toolbar=0" title="Vista previa"></iframe>':'<img src="'+esc(url)+'" alt="">')+'<div class="wm"><span>Ejemplo · Simulador</span></div>';
+  $('lb').classList.remove('hidden');
+});
+function closeLb(){$('lb').classList.add('hidden');$('lb-box').innerHTML=''}
+$('lb').querySelector('.close').onclick=closeLb;
+$('lb').addEventListener('click',function(e){if(e.target.id==='lb')closeLb()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLb();$('final').classList.add('hidden')}});
+$('final-x').onclick=function(){$('final').classList.add('hidden')};
+
+poll();setInterval(poll,3000);setInterval(tick,250);
+</script>
+</body>
+</html>
