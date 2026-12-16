@@ -142,7 +142,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
   </header>
 </div>
 
-<div id="off" class="hidden"><div><h2>El simulador no está disponible</h2><p>Vuelve a intentarlo cuando inicie la clase.</p></div></div>
+<div id="off" class="hidden"><div><h2 data-t="no_disponible_titulo"></h2><p data-t="no_disponible_sub"></p></div></div>
 
 <main id="main" class="hidden">
   <div class="wrap hero">
@@ -152,20 +152,20 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
     <div class="clock" id="clock">
       <svg viewBox="0 0 220 220" aria-hidden="true"><circle class="track" cx="110" cy="110" r="100"/><circle class="arc" id="arc" cx="110" cy="110" r="100" stroke-dasharray="628.32" stroke-dashoffset="0"/></svg>
       <div class="time"><b id="t" aria-live="off">60:00</b><small id="tlabel">En espera</small></div>
-      <div class="watermark-clock">Simulación</div>
+      <div class="watermark-clock" data-t="reloj_marca"></div>
     </div>
   </div>
 
   <section>
     <div class="wrap">
-      <div class="sec-head"><div><span class="tag">Ejemplos de la simulación</span><h2>Vista previa de los archivos</h2><p>Archivos de ejemplo usados en clase. No pertenecen a ninguna persona real.</p></div></div>
+      <div class="sec-head"><div><span class="tag" data-t="archivos_tag"></span><h2 data-t="archivos_titulo"></h2><p data-t="archivos_sub"></p></div></div>
       <div class="files" id="files"></div>
     </div>
   </section>
 
   <section id="aliados-sec" class="hidden">
     <div class="wrap">
-      <div class="sec-head"><div><span class="tag">Te pueden ayudar</span><h2>Organizaciones aliadas</h2></div></div>
+      <div class="sec-head"><div><span class="tag" data-t="aliados_tag"></span><h2 data-t="aliados_titulo"></h2><p data-t="aliados_sub"></p></div></div>
       <div class="allies" id="allies"></div>
     </div>
   </section>
@@ -181,6 +181,13 @@ var SUPABASE_KEY='sb_publishable_Rp5a739bGf48hKXao_kBoA_RaCUeFBs';
 var FILES_URL=SUPABASE_URL+'/storage/v1/object/public/simulador/';
 var state=null,offset=0,lastFin=null,finalShown=false,filesKey='',alliesKey='';
 function $(id){return document.getElementById(id)}
+var DEF={reloj_espera:'Esperando a la clase',reloj_corriendo:'Tiempo restante',reloj_pausa:'En pausa',reloj_fin:'Simulación terminada',reloj_marca:'Simulación',
+  estado_espera:'En espera',estado_corriendo:'En curso',estado_pausa:'En pausa',estado_fin:'Tiempo terminado',
+  archivos_tag:'Ejemplos de la simulación',archivos_titulo:'Vista previa de los archivos',archivos_sub:'Archivos de ejemplo usados en clase. No pertenecen a ninguna persona real.',archivos_vacio:'Aún no hay archivos de ejemplo.',archivos_etiqueta:'class20',
+  aliados_tag:'Te pueden ayudar',aliados_titulo:'Organizaciones aliadas',aliados_sub:'',
+  no_disponible_titulo:'El simulador no está disponible',no_disponible_sub:'Vuelve a intentarlo cuando inicie la clase.'};
+function T(k){var t=state&&state.config&&state.config.textos;return t&&typeof t[k]==='string'?t[k]:DEF[k]}
+function applyTexts(){document.querySelectorAll('[data-t]').forEach(function(el){var v=T(el.dataset.t);el.textContent=v;el.classList.toggle('hidden',!v)})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
 async function poll(){
@@ -209,24 +216,24 @@ function tick(){
   $('arc').setAttribute('stroke-dashoffset',(628.32*(1-rem/dur)).toFixed(2));
   var running=!!c.fin&&rem>0,ended=!!c.fin&&rem<=0;
   $('clock').classList.toggle('urgent',running&&rem<=60);
-  if(ended){setStatus('end','Tiempo terminado');$('tlabel').textContent='Simulación terminada'}
-  else if(running){setStatus('run','En curso');$('tlabel').textContent='Tiempo restante'}
-  else if(c.restante_pausa!=null){setStatus('pause','En pausa');$('tlabel').textContent='En pausa'}
-  else{setStatus('','En espera');$('tlabel').textContent='Esperando a la clase'}
+  if(ended){setStatus('end',T('estado_fin'));$('tlabel').textContent=T('reloj_fin')}
+  else if(running){setStatus('run',T('estado_corriendo'));$('tlabel').textContent=T('reloj_corriendo')}
+  else if(c.restante_pausa!=null){setStatus('pause',T('estado_pausa'));$('tlabel').textContent=T('reloj_pausa')}
+  else{setStatus('',T('estado_espera'));$('tlabel').textContent=T('reloj_espera')}
+  var st=$('status');st.classList.toggle('hidden',!st.lastElementChild.textContent);
 }
 function render(){
-  var c=state.config;
+  var c=state.config;applyTexts();
   $('off').classList.toggle('hidden',c.visible);$('main').classList.toggle('hidden',!c.visible);
   if(!c.visible){$('status').classList.add('hidden');return}
-  $('status').classList.remove('hidden');
-  $('titulo').textContent=c.titulo;document.title=c.titulo+' — Simulador educativo';
-  $('desc').textContent=c.descripcion||'';
-  var fk=JSON.stringify(state.archivos);
+  $('titulo').textContent=c.titulo||'';$('titulo').classList.toggle('hidden',!c.titulo);document.title=(c.titulo||'class20')+' — Simulador educativo';
+  $('desc').textContent=c.descripcion||'';$('desc').classList.toggle('hidden',!c.descripcion);
+  var fk=JSON.stringify([state.archivos,T('archivos_etiqueta'),T('archivos_vacio')]);
   if(fk!==filesKey){filesKey=fk;
     $('files').innerHTML=state.archivos.length?state.archivos.map(function(f,i){
       var url=FILES_URL+f.path,isPdf=f.tipo==='application/pdf';
-      return '<button class="file" data-i="'+i+'"><div class="thumb">'+(isPdf?'<div class="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF</div>':'<img src="'+esc(url)+'" alt="" loading="lazy">')+'<div class="wm"><span>class20</span></div></div><span class="name">'+esc(f.nombre)+'</span></button>';
-    }).join(''):'<div class="empty">Aún no hay archivos de ejemplo.</div>';
+      return '<button class="file" data-i="'+i+'"><div class="thumb">'+(isPdf?'<div class="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF</div>':'<img src="'+esc(url)+'" alt="" loading="lazy">')+(T('archivos_etiqueta')?'<div class="wm"><span>'+esc(T('archivos_etiqueta'))+'</span></div>':'')+'</div><span class="name">'+esc(f.nombre)+'</span></button>';
+    }).join(''):(T('archivos_vacio')?'<div class="empty">'+esc(T('archivos_vacio'))+'</div>':'');
   }
   var ak=JSON.stringify(state.aliados);
   if(ak!==alliesKey){alliesKey=ak;
@@ -240,9 +247,9 @@ function render(){
 }
 $('files').addEventListener('click',function(e){
   var b=e.target.closest('.file');if(!b)return;var f=state.archivos[+b.dataset.i],url=FILES_URL+f.path;
-  $('lb-cap').textContent=f.nombre+' · Archivo de ejemplo del simulador';
+  $('lb-cap').textContent=f.nombre;
   var pdf=f.tipo==='application/pdf';
-  $('lb-box').innerHTML='<div class="frame'+(pdf?' pdf':'')+'">'+(pdf?'<iframe src="'+esc(url)+'#toolbar=0" title="Vista previa"></iframe>':'<img src="'+esc(url)+'" alt="">')+'<div class="wm"><span>class20</span></div></div>';
+  $('lb-box').innerHTML='<div class="frame'+(pdf?' pdf':'')+'">'+(pdf?'<iframe src="'+esc(url)+'#toolbar=0" title="Vista previa"></iframe>':'<img src="'+esc(url)+'" alt="">')+(T('archivos_etiqueta')?'<div class="wm"><span>'+esc(T('archivos_etiqueta'))+'</span></div>':'')+'</div>';
   $('lb').classList.remove('hidden');
 });
 function closeLb(){$('lb').classList.add('hidden');$('lb-box').innerHTML=''}
