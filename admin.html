@@ -164,6 +164,29 @@ html{-webkit-text-size-adjust:100%}
 .tgroup{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .tgroup>b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
 .tgroup input{width:100%}
+
+/* ---------- Ultra responsive v2 ---------- */
+.list{grid-template-columns:minmax(0,1fr)}
+.li{flex-wrap:wrap;row-gap:8px}
+.li .tx{flex:1 1 160px;min-width:0}
+.li>button,.li>a.btn{min-height:36px;padding:8px 12px;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.li .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ctrls .btn,.linkbox .btn{min-height:42px}
+.switch{min-height:40px}
+.tabs button{min-height:40px}
+@media(max-width:560px){.li>button,.li>a.btn{flex:1 1 auto}}
+/* Tabla de denuncias en tarjetas hasta tablet */
+@media(max-width:1100px){
+  .tablebox{background:none;border:0;overflow:visible}
+  table{min-width:0}
+  thead{display:none}
+  table,tbody{display:block;width:100%}
+  tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+  tr.row{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:14px;text-align:right;word-break:break-word}
+  td::before{content:attr(data-l);color:var(--muted);font-weight:600;font-size:12.5px;text-align:left;flex:0 0 auto;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+  tr.row:hover td{background:none}
+}
 </style>
 </head>
 <body>
