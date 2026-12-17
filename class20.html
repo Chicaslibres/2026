@@ -61,10 +61,11 @@ section{padding:46px 0;border-top:1px solid var(--line)}
 .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffd23f}
 
 /* Vista previa de archivos */
-.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
 .file{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0}
-.file .thumb{position:relative;aspect-ratio:4/3;background:#2a1240;display:grid;place-items:center;overflow:hidden}
-.file img{width:100%;height:100%;object-fit:cover;display:block}
+.file .thumb{position:relative;background:#2a1240;display:block;overflow:hidden}
+.file img{width:100%;height:auto;max-height:80vh;object-fit:contain;display:block;margin:0 auto}
+.file .pdfv{width:100%;height:min(75vh,560px);border:0;display:block;background:#fff;pointer-events:none}
 .file .pdf{padding-bottom:16px;font-weight:800;font-size:26px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:6px}
 .file .pdf svg{width:42px;height:42px}
 .file .name{display:block;padding:10px 12px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -118,7 +119,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
   .brand small{display:none}
   .status{font-size:12px;padding:5px 11px}
   .steps{grid-template-columns:1fr}
-  .files{grid-template-columns:1fr 1fr;gap:10px}
+  .files{grid-template-columns:minmax(0,1fr);gap:12px}
   .file .pdf{font-size:19px}.file .pdf svg{width:32px;height:32px}
   .allies{grid-template-columns:1fr 1fr;gap:10px}
   .cta .btn{width:100%}
@@ -233,7 +234,7 @@ function render(){
   if(fk!==filesKey){filesKey=fk;
     $('files').innerHTML=state.archivos.length?state.archivos.map(function(f,i){
       var url=FILES_URL+f.path,isPdf=f.tipo==='application/pdf';
-      return '<button class="file" data-i="'+i+'"><div class="thumb">'+(isPdf?'<div class="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF</div>':'<img src="'+esc(url)+'" alt="" loading="lazy">')+(T('archivos_etiqueta')?'<div class="wm"><span>'+esc(T('archivos_etiqueta'))+'</span></div>':'')+'</div><span class="name">'+esc(f.nombre)+'</span></button>';
+      return '<button class="file" data-i="'+i+'"><div class="thumb">'+(isPdf?'<iframe class="pdfv" src="'+esc(url)+'#toolbar=0&navpanes=0&view=FitH" title="'+esc(f.nombre)+'" loading="lazy" tabindex="-1"></iframe>':'<img src="'+esc(url)+'" alt="" loading="lazy">')+(T('archivos_etiqueta')?'<div class="wm"><span>'+esc(T('archivos_etiqueta'))+'</span></div>':'')+'</div><span class="name">'+esc(f.nombre)+'</span></button>';
     }).join(''):(T('archivos_vacio')?'<div class="empty">'+esc(T('archivos_vacio'))+'</div>':'');
   }
   var ak=JSON.stringify(state.aliados);
